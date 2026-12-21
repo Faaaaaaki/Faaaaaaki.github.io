@@ -3,331 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code by Faaki</title>
-<meta name="claude:search" content="Portfolio de Software Engineer : page d'accueil plein écran avec un ciel peint, un grand titre fin et une navigation centrée. On y parcourt une galerie de projets en mosaïque, une page À propos en deux colonnes, un parcours et un contact. Style site d'artiste, aéré, ciel bleu et nuages.">
+<title>Faaki — Software Engineer</title>
+<meta name="claude:search" content="Portfolio de Software Engineer présenté comme une plateforme de streaming : fond sombre, grande affiche du projet à la une, rangées de cartes qui défilent horizontalement. On choisit un profil de visiteur, on parcourt projets, parcours et compétences, et on ouvre une fiche détaillée pour chaque projet.">
 <meta name="description" content="Faaki BIAO — Software Engineer, étudiant ingénieur à l'ISEP. Projets Python : transcription de réunions hors ligne, application bancaire, simulation agro-climatique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#121a22);
-  --ink:light-dark(#3c4650,#d9e2ea);
-  --head:light-dark(#1f2a33,#f1f5f8);
-  --soft:light-dark(#6b7680,#9fb0bf);
-  --bar:light-dark(#3e5163,#1c2a37);
-  --card:light-dark(#f3f6f8,#1a2530);
-  --line:light-dark(#e3e8ec,#26333f);
-  --accent:light-dark(#e2725b,#f08a72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#141414;--ink:#e5e5e5;--soft:#a3a3a3;--card:#202020;--line:#333;--acc:#ff6a3d;--acc2:#46d369}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.65 Quicksand,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-img,svg{max-width:100%;display:block}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--head);margin:0}
+svg{display:block;max-width:100%}
+h1,h2,h3{margin:0;color:#fff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 
-/* En-tête : transparent sur l'accueil, ardoise sur les autres pages */
-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px 14px;color:#fff;text-shadow:0 1px 8px rgba(30,70,110,.45)}
-body.home header{background:linear-gradient(rgba(60,110,150,.28),transparent)}
-body:not(.home) header{position:sticky;top:0;background:var(--bar)}
-.logo{display:inline-block;border:1.5px solid currentColor;border-radius:9px;padding:0 10px 2px;font:600 20px/1.3 Quicksand,sans-serif;letter-spacing:.02em;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px}
-nav a{text-decoration:none;font-size:17px;padding:6px 0;border-bottom:1.5px solid transparent;opacity:.92}
-nav a:hover{opacity:1}
-nav a[aria-current]{border-color:currentColor;opacity:1}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* Choix du profil */
+#who{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+#who[hidden]{display:none}
+#who h1{font-weight:500;font-size:clamp(30px,5vw,52px);margin-bottom:34px}
+.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,32px)}
+.profiles button{background:none;border:0;color:var(--soft);display:grid;justify-items:center;gap:12px;font-size:clamp(15px,1.6vw,19px)}
+.profiles svg{width:clamp(96px,11vw,150px);height:auto;border-radius:6px;border:3px solid transparent;transition:border-color .15s}
+.profiles button:hover,.profiles button:focus-visible{color:#fff}
+.profiles button:hover svg,.profiles button:focus-visible svg{border-color:#fff}
 
-/* Accueil */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:relative;padding:0 16px;margin-top:-6vh}
-.hero h1{color:#fff;font-weight:200;font-size:clamp(52px,11.5vw,170px);line-height:1;letter-spacing:.005em;text-shadow:0 2px 30px rgba(40,90,130,.25)}
-.hero p{font-size:clamp(20px,2.4vw,28px);margin:22px 0 10px;text-shadow:0 1px 12px rgba(40,90,130,.35)}
-.icons{display:flex;justify-content:center;gap:18px}
-.icons a{display:grid;place-items:center;width:44px;height:44px}
-.icons svg{width:22px;height:22px}
-.hero footer{position:absolute;bottom:10px;left:0;right:0;color:#fff;opacity:.85}
+/* Barre du haut */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:68px;background:linear-gradient(rgba(0,0,0,.75),transparent);transition:background .3s}
+header.solid{background:var(--bg)}
+.logo{font-weight:800;font-size:28px;color:var(--acc);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:4px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav a{text-decoration:none;font-size:15px;white-space:nowrap;color:#e5e5e5;padding:10px 0}
+nav a:hover{color:var(--soft)}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);white-space:nowrap}
+.me svg{width:34px;height:34px;border-radius:4px}
+@media(max-width:900px){nav a:nth-child(3),nav a:nth-child(4){display:none}.me span{display:none}}
+@media(max-width:480px){nav a:first-child{display:none}}
 
-/* Pages intérieures */
-main{display:block}
-section[data-page]{display:none}
-section[data-page].on{display:block}
-section.hero.on{display:grid}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) max(5vw,16px)}
-.lead{font-size:18px;color:var(--soft);max-width:62ch;margin:10px 0 36px}
-h2{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05}
+/* Affiche */
+.bill{position:relative;min-height:max(540px,min(92vh,56vw + 120px));padding-top:100px;padding-bottom:130px;display:flex;align-items:center;overflow:hidden}
+.bill>svg{position:absolute;inset:0;width:100%;height:100%}
+.bill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.92) 0,rgba(20,20,20,.55) 38%,transparent 70%),linear-gradient(0deg,var(--bg) 0,transparent 26%)}
+.bill .info{position:relative;z-index:1;max-width:620px;margin-top:40px}
+.kicker{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;margin-bottom:10px}
+.kicker b{color:var(--acc);font-size:22px;font-weight:800}
+.bill h1{font-weight:800;font-size:clamp(44px,7.5vw,96px);line-height:.98;letter-spacing:-.025em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:16px 0 12px;font-size:15px;color:#ddd}
+.meta .new{color:var(--acc2);font-weight:700}
+.meta .box{border:1px solid #999;padding:0 6px;font-size:13px}
+.bill p{font-size:clamp(16px,1.5vw,19px);line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.6);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:4px;padding:10px 26px;min-height:46px;font-weight:700;font-size:17px;text-decoration:none}
+.b1{background:#fff;color:#000}.b1:hover{background:#ffffffbf}
+.b2{background:rgba(109,109,110,.7);color:#fff}.b2:hover{background:rgba(109,109,110,.45)}
+.b1 svg,.b2 svg{width:22px;height:22px}
 
-/* Galerie de projets en mosaïque */
-.gallery{columns:3 300px;column-gap:22px}
-.proj{break-inside:avoid;margin:0 0 22px;background:var(--card);border-radius:4px;overflow:hidden}
-.proj .art{aspect-ratio:var(--r,4/5)}
-.proj .art svg{width:100%;height:100%}
-.proj .body{padding:18px 20px 22px}
-.proj h3{font-weight:600;font-size:20px;line-height:1.2}
-.proj .tag{color:var(--accent);font-weight:600;font-size:14px;margin:4px 0 8px}
-.proj p{margin:0 0 10px}
-.proj ul{margin:0 0 12px;padding-left:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chips span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;background:var(--bg)}
-.proj a.go{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--accent);padding:6px 0}
+/* Rangées */
+main{position:relative;z-index:2;margin-top:-90px;padding-bottom:40px}
+.row{margin-bottom:clamp(26px,3.4vw,46px)}
+.row h2{font-size:clamp(18px,1.7vw,23px);font-weight:700;margin-bottom:10px}
+.rail{position:relative}
+.track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(4vw,16px);padding-top:8px;padding-bottom:30px;margin-bottom:-22px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start;flex:0 0 clamp(240px,23vw,340px)}
+.arrow{position:absolute;top:8px;bottom:30px;width:max(4vw,16px);z-index:3;border:0;background:rgba(20,20,20,.55);color:#fff;font-size:30px;opacity:0;transition:opacity .2s}
+.rail:hover .arrow,.arrow:focus-visible{opacity:1}
+.arrow.l{left:0}.arrow.r{right:0}
+@media(hover:none){.arrow{display:none}}
 
-/* À propos */
-.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:start}
-.about .pic{border-radius:4px;overflow:hidden;aspect-ratio:4/5}
-.about .pic svg{width:100%;height:100%}
-.about .hey{font-size:22px;color:var(--soft);margin:0 0 10px}
-.about .big{font-size:21px;line-height:1.55;color:var(--head);margin:0 0 26px}
-.about p{max-width:64ch;margin:0 0 20px}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about .pic{max-width:380px}}
+.tile{position:relative;background:var(--card);border:0;padding:0;border-radius:5px;overflow:hidden;text-align:left;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.tile .art{aspect-ratio:16/9;overflow:hidden}
+.tile .art svg{width:100%;height:100%}
+.tile .t{position:absolute;left:12px;bottom:calc(100% - 56.25% + 10px);right:12px;font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.tile .more{padding:12px 14px 14px;font-size:14px}
+.tile .more div{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--soft)}
+.tile .more .new{color:var(--acc2);font-weight:700}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover,.tile:focus-visible{transform:scale(1.06);z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.7)}}
 
-/* Parcours & compétences */
-.steps{list-style:none;margin:0 0 56px;padding:0;border-left:2px solid var(--line)}
-.steps li{position:relative;padding:0 0 30px 28px}
-.steps li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.steps b{display:block;font-family:Montserrat,sans-serif;font-weight:600;color:var(--head);font-size:18px}
-.steps span{color:var(--soft);font-size:15px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 40px}
-.skills h3{font-weight:600;font-size:17px;margin-bottom:10px}
-.lvl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:15px}
-.lvl i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.lvl i::after{content:"";display:block;height:100%;width:var(--w);background:var(--accent)}
+.step{background:var(--card);border-radius:5px;padding:18px 18px 20px;border-top:3px solid var(--acc)}
+.step small{color:var(--acc);font-weight:700;font-size:14px}
+.step b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}
+.step p{margin:0;color:var(--soft);font-size:15px}
 
-/* Contact */
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
-.contact a.card{display:block;text-decoration:none;background:var(--card);border-radius:4px;padding:26px 24px}
-.contact a.card:hover{outline:1.5px solid var(--accent)}
-.contact b{display:block;font-family:Montserrat,sans-serif;font-weight:600;color:var(--head);font-size:19px}
-.contact small{font-size:15px;color:var(--soft)}
-.status{margin-top:34px;padding:18px 22px;border-left:3px solid var(--accent);background:var(--card);max-width:70ch}
+.skill{position:relative;height:150px;border-radius:5px;overflow:hidden;display:flex;align-items:flex-end;padding:14px 16px;background:var(--g)}
+.skill b{font-size:21px;color:#fff;font-weight:800;line-height:1.1;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.skill span{position:absolute;top:12px;right:14px;font-size:13px;font-weight:700;background:rgba(0,0,0,.35);border-radius:3px;padding:2px 8px;color:#fff}
 
-footer{text-align:center;font-family:Montserrat,sans-serif;font-size:13px;color:var(--soft);padding:22px 16px 26px}
-footer a{text-decoration:underline;text-underline-offset:2px}
-body.home>footer{display:none}
-@media(prefers-reduced-motion:no-preference){.cl{animation:drift 60s ease-in-out infinite alternate}.cl.b{animation-duration:85s}}
-@keyframes drift{to{transform:translateX(40px)}}
+/* Fiche détaillée */
+dialog{width:min(860px,94vw);max-height:92vh;padding:0;border:0;border-radius:8px;background:#181818;color:var(--ink);box-shadow:0 20px 60px #000;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.mhead{position:relative}
+.mhead .art{aspect-ratio:16/8;overflow:hidden}
+.mhead .art svg{width:100%;height:100%}
+.mhead::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#181818 0,transparent 55%);pointer-events:none}
+.mhead h2{position:absolute;left:clamp(18px,4vw,46px);bottom:22px;z-index:1;font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#181818;color:#fff;font-size:22px}
+.mbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px 34px;padding:6px clamp(18px,4vw,46px) 36px}
+.mbody p{margin:0 0 14px;font-size:16px}
+.mbody ul{margin:0 0 18px;padding-left:18px}
+.mbody li{margin-bottom:6px}
+.side{font-size:14px;color:var(--soft)}
+.side b{color:#ddd;font-weight:500}
+.side div{margin-bottom:12px}
+@media(max-width:640px){.mbody{grid-template-columns:minmax(0,1fr)}}
+
+footer{color:#808080;font-size:13px;padding-top:20px;padding-bottom:40px}
+footer .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px 20px;max-width:900px;margin-bottom:22px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
 </head>
-<body class="home">
+<body>
 
-<header>
+<!-- Choix du profil -->
+<div id="who" role="dialog" aria-modal="true" aria-labelledby="who-t">
+  <div>
+    <h1 id="who-t">Qui visite ce portfolio ?</h1>
+    <div class="profiles" id="profiles"></div>
+  </div>
+</div>
+
+<header class="pad" id="top">
   <a class="logo" href="#accueil" aria-label="Accueil">faaki</a>
-  <nav id="nav">
+  <nav>
     <a href="#accueil">Accueil</a>
     <a href="#projets">Projets</a>
-    <a href="#a-propos">À propos</a>
     <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="me" id="me" style="background:none;border:0" aria-label="Changer de profil"><span id="me-name"></span><span id="me-av" style="display:block"></span></button>
 </header>
 
-<main>
-<!-- ACCUEIL -->
-<section data-page="accueil" class="hero">
-  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<!-- Affiche : projet à la une -->
+<section class="bill pad" id="accueil">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#7fb8dc"/><stop offset=".55" stop-color="#b6dbef"/><stop offset="1" stop-color="#f3e6cf"/>
-      </linearGradient>
-      <radialGradient id="sun" cx=".78" cy=".22" r=".5">
-        <stop offset="0" stop-color="#fff8e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c99a"/><stop offset="1" stop-color="#8db383"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86b06f"/><stop offset="1" stop-color="#6c9a5b"/></linearGradient>
-      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b46a"/><stop offset="1" stop-color="#a99446"/></linearGradient>
-      <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#9fd8f0"/></linearGradient>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2747"/><stop offset=".5" stop-color="#6b4a7a"/><stop offset=".8" stop-color="#e48a5c"/><stop offset="1" stop-color="#f6c27a"/></linearGradient>
+      <radialGradient id="sun" cx=".7" cy=".78" r=".35"><stop offset="0" stop-color="#ffe1a0"/><stop offset=".25" stop-color="#ffb26b" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f6ff"/><stop offset="1" stop-color="#7cc7ea"/></linearGradient>
     </defs>
-    <rect width="1600" height="1000" fill="url(#sky)"/>
-    <rect width="1600" height="1000" fill="url(#sun)"/>
-    <!-- nuages peints -->
-    <g fill="#fff" filter="url(#soft)">
-      <g class="cl" opacity=".75"><ellipse cx="300" cy="230" rx="260" ry="70"/><ellipse cx="420" cy="190" rx="170" ry="80"/><ellipse cx="200" cy="200" rx="120" ry="60"/></g>
-      <g class="cl b" opacity=".6"><ellipse cx="1150" cy="150" rx="300" ry="60"/><ellipse cx="1280" cy="120" rx="160" ry="70"/></g>
-      <g class="cl" opacity=".55"><ellipse cx="800" cy="420" rx="420" ry="80"/><ellipse cx="650" cy="380" rx="200" ry="70"/><ellipse cx="980" cy="390" rx="220" ry="75"/></g>
-      <g class="cl b" opacity=".5"><ellipse cx="1450" cy="480" rx="260" ry="60"/><ellipse cx="120" cy="520" rx="240" ry="55"/></g>
+    <rect width="1600" height="900" fill="url(#dusk)"/>
+    <rect width="1600" height="900" fill="url(#sun)"/>
+    <circle cx="1120" cy="690" r="70" fill="#ffd796"/>
+    <g fill="#fff" opacity=".85"><circle cx="300" cy="90" r="1.6"/><circle cx="520" cy="160" r="1.2"/><circle cx="760" cy="70" r="1.8"/><circle cx="980" cy="130" r="1.2"/><circle cx="1240" cy="60" r="1.5"/><circle cx="1450" cy="150" r="1.2"/><circle cx="140" cy="210" r="1.1"/></g>
+    <path d="M0 720 C260 680 520 700 800 680 S1300 650 1600 690 V900 H0Z" fill="#4b3a52"/>
+    <path d="M0 780 C300 740 600 770 900 750 S1400 730 1600 760 V900 H0Z" fill="#2e2537"/>
+    <path d="M0 840 C400 805 800 830 1200 812 S1500 815 1600 820 V900 H0Z" fill="#1b1720"/>
+    <!-- baobab en ombre chinoise -->
+    <g transform="translate(1300 520)" fill="#18141c">
+      <path d="M10 300 C18 220 6 160 -6 120 L92 120 C80 160 68 220 76 300Z"/>
+      <path d="M-2 128 C-40 90 -80 80 -120 50 M14 122 C0 70 -10 40 -30 0 M48 120 C52 70 60 30 80 -10 M84 126 C120 90 160 80 200 56" stroke="#18141c" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <ellipse cx="-118" cy="40" rx="70" ry="30"/><ellipse cx="-30" cy="-8" rx="66" ry="32"/><ellipse cx="80" cy="-20" rx="78" ry="34"/><ellipse cx="196" cy="44" rx="70" ry="30"/>
     </g>
-    <!-- collines, du plus loin au plus proche -->
-    <path d="M0 760 C220 700 420 720 640 690 S1080 650 1300 690 1520 700 1600 680 V1000 H0Z" fill="#c4d8c4" opacity=".8"/>
-    <path d="M0 810 C260 760 520 800 760 770 S1220 730 1600 780 V1000 H0Z" fill="url(#h1)"/>
-    <path d="M0 880 C300 830 560 870 820 850 S1300 820 1600 860 V1000 H0Z" fill="url(#h2)"/>
-    <path d="M0 950 C380 905 760 935 1100 915 S1460 905 1600 925 V1000 H0Z" fill="url(#h3)"/>
-    <!-- baobab -->
-    <g transform="translate(1330 690) scale(.72)">
-      <ellipse cx="40" cy="268" rx="150" ry="16" fill="#5f8a50" opacity=".55"/>
-      <path d="M10 270 C18 200 6 150 -6 110 L92 110 C80 150 68 200 76 270Z" fill="#8a6f58"/>
-      <path d="M44 270 C50 200 46 150 40 110 L92 110 C80 150 68 200 76 270Z" fill="#6f5745"/>
-      <path d="M-2 118 C-40 80 -80 70 -120 40 M14 112 C0 60 -10 30 -30 -10 M48 110 C52 60 60 20 80 -20 M84 116 C120 80 160 70 200 46" stroke="#7a604b" stroke-width="13" stroke-linecap="round" fill="none"/>
-      <g fill="#6e9a58"><ellipse cx="-118" cy="30" rx="70" ry="32"/><ellipse cx="-30" cy="-18" rx="66" ry="34"/><ellipse cx="80" cy="-30" rx="78" ry="36"/><ellipse cx="196" cy="34" rx="70" ry="32"/></g>
-      <g fill="#8dbb6e"><ellipse cx="-124" cy="20" rx="46" ry="18"/><ellipse cx="-36" cy="-28" rx="44" ry="18"/><ellipse cx="72" cy="-42" rx="52" ry="20"/><ellipse cx="188" cy="24" rx="44" ry="17"/></g>
-    </g>
-    <!-- personnage assis avec un ordinateur -->
-    <g transform="translate(330 812)">
-      <ellipse cx="40" cy="58" rx="110" ry="12" fill="#56824a" opacity=".5"/>
-      <path d="M-14 54 C-10 18 14 2 34 2 C60 2 78 22 80 54Z" fill="#2f4a5e"/>
-      <path d="M34 2 C60 2 78 22 80 54 L52 54 C54 30 46 12 34 2Z" fill="#243b4c"/>
-      <circle cx="32" cy="-22" r="22" fill="#6b4432"/>
-      <path d="M12 -30 C14 -50 50 -52 54 -30 C46 -40 24 -40 12 -30Z" fill="#1d1d24"/>
-      <path d="M-6 54 L120 54 L118 58 L-6 58Z" fill="#c9b46a"/>
-      <rect x="58" y="14" width="62" height="40" rx="3" fill="#cfd6dc"/>
-      <rect x="62" y="18" width="54" height="32" rx="2" fill="url(#screen)"/>
-      <path d="M68 26 h20 M68 32 h34 M68 38 h14" stroke="#3e5163" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M52 54 L132 54 L128 60 L52 60Z" fill="#9aa5ae"/>
-    </g>
-    <!-- herbes -->
-    <g stroke="#5c8a4b" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9">
-      <path d="M90 960 q6 -40 -4 -70 M104 962 q2 -30 14 -56 M76 962 q-4 -26 -18 -44"/>
-      <path d="M1500 950 q6 -40 -4 -70 M1514 952 q2 -30 14 -56 M1486 952 q-4 -26 -18 -44"/>
+    <!-- développeur et écran lumineux -->
+    <g transform="translate(760 742)">
+      <ellipse cx="80" cy="64" rx="160" ry="26" fill="#7cc7ea" opacity=".12"/>
+      <path d="M-14 58 C-10 20 14 4 34 4 C60 4 78 24 80 58Z" fill="#18141c"/>
+      <circle cx="32" cy="-20" r="22" fill="#18141c"/>
+      <rect x="58" y="12" width="70" height="46" rx="3" fill="#2a2a33"/>
+      <rect x="62" y="16" width="62" height="38" rx="2" fill="url(#glow)"/>
+      <path d="M70 26 h22 M70 33 h38 M70 40 h16" stroke="#1c2747" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M50 58 L142 58 L138 64 L50 64Z" fill="#2a2a33"/>
     </g>
   </svg>
-  <div class="txt">
-    <h1>Code by Faaki</h1>
-    <p>Software Engineer</p>
-    <div class="icons">
-      <a href="https://github.com/Faaaaaaki" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-      </a>
-      <a href="#contact" aria-label="Contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-      </a>
-    </div>
-  </div>
-  <footer><a href="#projets">Projets</a> | <a href="#a-propos">À propos</a> | <a href="#contact">Contact</a></footer>
-</section>
-
-<!-- PROJETS -->
-<section data-page="projets">
-  <div class="wrap">
-    <h2>Projets</h2>
-    <p class="lead">Des logiciels pensés pour de vrais usages, souvent au Bénin : ils marchent hors ligne, sur des machines modestes, et restent simples pour qui les utilise.</p>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
-<!-- À PROPOS -->
-<section data-page="a-propos">
-  <div class="wrap about">
-    <div class="pic">
-      <svg viewBox="0 0 400 500" aria-label="Illustration : un développeur devant son écran, ciel en fond">
-        <defs><linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc9e4"/><stop offset="1" stop-color="#e9f3f8"/></linearGradient></defs>
-        <rect width="400" height="500" fill="url(#ab)"/>
-        <g fill="#fff" opacity=".8"><ellipse cx="90" cy="90" rx="90" ry="24"/><ellipse cx="300" cy="140" rx="110" ry="26"/></g>
-        <path d="M0 380 C120 350 260 370 400 345 V500 H0Z" fill="#a9c99a"/>
-        <path d="M70 500 C80 400 130 350 200 350 C270 350 320 400 330 500Z" fill="#3e5163"/>
-        <path d="M200 350 C270 350 320 400 330 500 L270 500 C268 430 240 380 200 350Z" fill="#2f4152"/>
-        <rect x="178" y="300" width="44" height="58" rx="18" fill="#5a3829"/>
-        <ellipse cx="200" cy="250" rx="70" ry="80" fill="#6b4432"/>
-        <path d="M200 250 m60 -40 C276 260 260 320 210 330 C250 300 258 260 260 210Z" fill="#583625"/>
-        <path d="M128 230 C126 160 170 150 200 150 C240 150 276 166 272 230 C258 196 236 186 200 186 C166 186 142 196 128 230Z" fill="#1d1d24"/>
-        <g fill="#1d1d24"><circle cx="174" cy="252" r="6"/><circle cx="226" cy="252" r="6"/></g>
-        <path d="M176 290 q24 16 48 0" stroke="#3a2016" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <g fill="none" stroke="#e2725b" stroke-width="4"><rect x="152" y="236" width="40" height="30" rx="9"/><rect x="208" y="236" width="40" height="30" rx="9"/><path d="M192 248 h16"/></g>
-        <text x="300" y="300" font-family="Montserrat" font-weight="300" font-size="46" fill="#3e5163">{ }</text>
-      </svg>
-    </div>
-    <div>
-      <p class="hey">Bonjour !</p>
-      <p class="big">Je m'appelle Faaki BIAO. Je suis étudiant ingénieur à l'ISEP, en première année du cycle ingénieur, et j'aime construire des logiciels qui servent pour de vrai.</p>
-      <p>Tout a commencé en classe préparatoire avec un mini-projet bancaire écrit en cours. Je l'ai ensuite réécrit entièrement, seul, pour comprendre ce qu'il y a derrière une vraie application : mots de passe hachés et salés, limite de tentatives, historique horodaté, découpage en modules et premiers tests unitaires.</p>
-      <p>Ce qui me motive le plus, ce sont les contraintes réelles. Un ordinateur Core i3 dans une administration, pas d'internet, des utilisateurs âgés qui ne doivent rien avoir à régler. Pour mon logiciel de transcription de réunions, j'ai comparé dix moteurs de reconnaissance vocale sur le même enregistrement avant de choisir, mesures à l'appui.</p>
-      <p>J'écris surtout en Python. Je m'impose aussi de coder sans autocomplétion ni assistant IA pour bien maîtriser les bases. J'en ai même fait un petit dépôt de configuration pour VS Code.</p>
+  <div class="info">
+    <div class="kicker"><b>F</b> Projet à la une</div>
+    <h1>Mes Réunions</h1>
+    <div class="meta"><span class="new">Nouveau</span><span>2026</span><span class="box">Python</span><span>Hors ligne</span><span>Windows</span></div>
+    <p>Enregistrer une réunion, en salle ou en visio, et la retrouver transcrite en français. Tout se passe sur l'ordinateur, sans internet ni abonnement. Conçu pour la fonction publique béninoise et des utilisateurs âgés.</p>
+    <div class="btns">
+      <button class="b1" data-open="reunions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Voir le projet</button>
+      <button class="b2" data-open="reunions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Plus d'infos</button>
     </div>
   </div>
 </section>
 
-<!-- PARCOURS -->
-<section data-page="parcours">
-  <div class="wrap">
-    <h2>Parcours</h2>
-    <p class="lead">Formation, projets marquants et outils du quotidien.</p>
-    <ol class="steps">
-      <li><b>ISEP — cycle ingénieur, 1ʳᵉ année</b><span>Génie logiciel, en parallèle de projets personnels publiés sur GitHub.</span></li>
-      <li><b>Mes Réunions — novembre 2026</b><span>Transcription de réunions hors ligne pour la fonction publique béninoise. Banc d'essai de 10 moteurs de reconnaissance vocale.</span></li>
-      <li><b>Faaki's Bank V2 — mai 2026</b><span>Bénéficiaires, historique horodaté, limite de 5 tentatives, découpage en 6 modules, tests pytest.</span></li>
-      <li><b>Classe préparatoire</b><span>Premier mini-projet bancaire, point de départ de la réécriture complète.</span></li>
-    </ol>
-    <h2 style="font-size:clamp(28px,3.6vw,38px);margin-bottom:26px">Compétences</h2>
-    <div class="skills" id="skills"></div>
-  </div>
-</section>
+<main>
+  <section class="row" id="projets"><h2 class="pad">Projets</h2><div class="rail"><div class="track pad" id="r-projets"></div></div></section>
+  <section class="row" id="bientot"><h2 class="pad">Bientôt disponible</h2><div class="rail"><div class="track pad" id="r-bientot"></div></div></section>
+  <section class="row" id="parcours"><h2 class="pad">Parcours</h2><div class="rail"><div class="track pad" id="r-parcours"></div></div></section>
+  <section class="row" id="competences"><h2 class="pad">Compétences</h2><div class="rail"><div class="track pad" id="r-skills"></div></div></section>
 
-<!-- CONTACT -->
-<section data-page="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <p class="lead">Un projet, un stage, une question sur un de mes dépôts ? Écrivez-moi.</p>
-    <div class="contact">
-      <a class="card" href="https://github.com/Faaaaaaki" target="_blank" rel="noopener"><b>GitHub</b><small>github.com/Faaaaaaki</small></a>
-      <a class="card" href="https://github.com/Faaaaaaki/banque-python" target="_blank" rel="noopener"><b>Projet phare</b><small>Faaki's Bank, application bancaire en Python</small></a>
+  <footer class="pad" id="contact">
+    <div class="links">
+      <a href="https://github.com/Faaaaaaki" target="_blank" rel="noopener">GitHub : Faaaaaaki</a>
+      <a href="https://github.com/Faaaaaaki/banque-python" target="_blank" rel="noopener">Faaki's Bank</a>
+      <a href="https://github.com/Faaaaaaki/agro-climat-benin" target="_blank" rel="noopener">Agro-climat Bénin</a>
+      <a href="https://github.com/Faaaaaaki/no-ai-completion-vscode" target="_blank" rel="noopener">No-AI VS Code</a>
     </div>
-    <div class="status">Ouvert aux stages en développement et génie logiciel (4 mois minimum).</div>
-  </div>
-</section>
+    <p style="color:#bbb;font-size:15px;margin:0 0 8px">Ouvert aux stages en développement et génie logiciel (4 mois minimum).</p>
+    <p style="margin:0">Faaki BIAO · Étudiant ingénieur à l'ISEP · Illustrations faites pour ce site</p>
+  </footer>
 </main>
 
-<footer>Faaki BIAO · <a href="https://github.com/Faaaaaaki" target="_blank" rel="noopener">GitHub</a> · Illustrations faites pour ce site</footer>
+<dialog id="modal" aria-labelledby="m-title">
+  <div class="mhead"><div class="art" id="m-art"></div><h2 id="m-title"></h2><button class="x" id="m-x" aria-label="Fermer">✕</button></div>
+  <div class="mbody"><div id="m-main"></div><div class="side" id="m-side"></div></div>
+</dialog>
 
 <script>
 {
-const projets = [
-  {t:"Mes Réunions", tag:"Transcription de réunions hors ligne", r:"4/3", art:"reunions",
-   d:"Logiciel Windows qui enregistre une réunion, en salle ou en visio, et la transcrit en français directement sur l'ordinateur, sans internet ni abonnement. Il est pensé pour des utilisateurs âgés : gros boutons, une action par écran.",
-   pts:["Micro et son de l'ordinateur enregistrés sur deux canaux","Écriture chaque seconde : rien n'est perdu en cas de coupure de courant","Whisper « small » sur Core i3, « turbo » sur PC récents : 10 moteurs comparés avant de choisir"],
-   stack:["Python","faster-whisper","PySide6 (Qt)","Audio Windows"], lien:null},
-  {t:"Faaki's Bank", tag:"Application bancaire en ligne de commande", r:"5/4", art:"bank",
-   d:"Application bancaire multi-utilisateurs en Python pur. On peut déposer, retirer et transférer de l'argent, mais seulement vers des bénéficiaires déjà validés, comme dans une vraie banque.",
-   pts:["Mots de passe hachés SHA-256 + sel aléatoire, jamais stockés en clair","Limite de 5 tentatives, historique horodaté des opérations","6 modules séparés : interface, métier, persistance JSON ; tests pytest"],
-   stack:["Python","JSON","pytest"], lien:"https://github.com/Faaaaaaki/banque-python"},
-  {t:"Agro-climat Bénin", tag:"Simulation agro-climatique", r:"1/1", art:"agro",
-   d:"Moteur de simulation des interactions entre climat, agriculture et élevage dans les trois zones agro-écologiques du Bénin. On règle un scénario (pluies en retard, chaleur) et on observe ses effets en cascade.",
-   pts:["Nord, Centre, Sud : cultures et cheptels propres à chaque zone","Rendements, transhumance et fertilité des sols","Graphiques intégrés à l'interface"],
-   stack:["Python POO","Tkinter","Matplotlib"], lien:"https://github.com/Faaaaaaki/agro-climat-benin"},
-  {t:"No-AI VS Code", tag:"Configuration pour coder « à la main »", r:"16/10", art:"vscode",
-   d:"Configuration qui coupe l'autocomplétion, les suggestions et l'assistance IA dans VS Code, pour s'entraîner à écrire chaque ligne soi-même.",
-   pts:[], stack:["VS Code","JSON"], lien:"https://github.com/Faaaaaaki/no-ai-completion-vscode"}
-];
-
-const arts = {
-reunions:`<svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9a8"/><stop offset="1" stop-color="#e98e6f"/></linearGradient></defs><rect width="400" height="300" fill="url(#g1)"/><rect x="40" y="40" width="320" height="220" rx="14" fill="#fffaf5"/><rect x="40" y="40" width="320" height="40" rx="14" fill="#3e5163"/><rect x="40" y="66" width="320" height="14" fill="#3e5163"/><text x="62" y="66" font-family="Quicksand" font-weight="600" font-size="17" fill="#fff">Mes Réunions</text><g fill="#e2725b">${Array.from({length:30},(_,i)=>{const h=8+Math.abs(Math.sin(i*1.7)*34+Math.cos(i*.6)*14);return `<rect x="${62+i*9.6}" y="${148-h/2}" width="5" height="${h}" rx="2.5"/>`}).join('')}</g><circle cx="200" cy="216" r="26" fill="#e2725b"/><circle cx="200" cy="216" r="10" fill="#fffaf5"/><text x="246" y="222" font-family="Quicksand" font-size="15" fill="#6b7680">01:24:07</text></svg>`,
-bank:`<svg viewBox="0 0 400 320" aria-hidden="true"><rect width="400" height="320" fill="#3e5163"/><rect x="34" y="34" width="332" height="252" rx="10" fill="#17202a"/><g fill="#ff6b5b"><circle cx="56" cy="54" r="5"/></g><circle cx="72" cy="54" r="5" fill="#f4c04e"/><circle cx="88" cy="54" r="5" fill="#5cc98b"/><g font-family="Consolas,monospace" font-size="14" fill="#d6e2ec"><text x="56" y="96">=== Faaki's Bank ===</text><text x="56" y="124" fill="#9fd8f0">Solde : 500.00 €</text><text x="56" y="152">1. Opérations</text><text x="56" y="174">2. Mes bénéficiaires</text><text x="56" y="196">3. Mon historique</text><text x="56" y="218">4. Se déconnecter</text><text x="56" y="252" fill="#f08a72">&gt; Transfert vers mel : OK</text></g></svg>`,
-agro:`<svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#f3e6cf"/><path d="M0 0 H400 V130 C300 118 120 140 0 126Z" fill="#d9b25c"/><path d="M0 126 C120 140 300 118 400 130 V260 C280 250 120 272 0 258Z" fill="#a9c47a"/><path d="M0 258 C120 272 280 250 400 260 V400 H0Z" fill="#6f9e5c"/><g font-family="Quicksand" font-weight="600" font-size="18" fill="#2f3a2a"><text x="24" y="40">Nord</text><text x="24" y="168">Centre</text><text x="24" y="300">Sud</text></g><g fill="#fffaf0" opacity=".92"><rect x="230" y="58" width="22" height="52" rx="3"/><rect x="262" y="38" width="22" height="72" rx="3"/><rect x="294" y="72" width="22" height="38" rx="3"/><rect x="326" y="50" width="22" height="60" rx="3"/><rect x="230" y="196" width="22" height="44" rx="3"/><rect x="262" y="176" width="22" height="64" rx="3"/><rect x="294" y="186" width="22" height="54" rx="3"/><rect x="326" y="206" width="22" height="34" rx="3"/><rect x="230" y="314" width="22" height="62" rx="3"/><rect x="262" y="334" width="22" height="42" rx="3"/><rect x="294" y="304" width="22" height="72" rx="3"/><rect x="326" y="324" width="22" height="52" rx="3"/></g><circle cx="140" cy="60" r="22" fill="#f4c04e"/><g stroke="#3e7fb0" stroke-width="3" stroke-linecap="round"><path d="M120 196 l-6 14 M136 192 l-6 14 M152 196 l-6 14"/></g><ellipse cx="140" cy="182" rx="34" ry="14" fill="#fff"/></svg>`,
-vscode:`<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#b6dbef"/><rect x="30" y="26" width="340" height="198" rx="8" fill="#1e1e1e"/><rect x="30" y="26" width="44" height="198" fill="#2b2b2b"/><g font-family="Consolas,monospace" font-size="12.5"><text x="90" y="58" fill="#9cdcfe">"editor.quickSuggestions"<tspan fill="#d4d4d4">: </tspan><tspan fill="#ce9178">"off"</tspan></text><text x="90" y="82" fill="#9cdcfe">"editor.inlineSuggest.enabled"<tspan fill="#d4d4d4">:</tspan></text><text x="110" y="102" fill="#569cd6">false</text><text x="90" y="126" fill="#9cdcfe">"editor.suggestOnTrigger…"<tspan fill="#d4d4d4">:</tspan></text><text x="110" y="146" fill="#569cd6">false</text><text x="90" y="178" fill="#6a9955">// chaque ligne, à la main</text></g><rect x="90" y="190" width="8" height="16" fill="#f08a72"/></svg>`
-};
-
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-document.getElementById('gallery').innerHTML = projets.map(p => `
-  <article class="proj">
-    <div class="art" style="--r:${p.r}">${arts[p.art]}</div>
-    <div class="body">
-      <h3>${esc(p.t)}</h3>
-      <div class="tag">${esc(p.tag)}</div>
-      <p>${esc(p.d)}</p>
-      ${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <div class="chips">${p.stack.map(x => `<span>${esc(x)}</span>`).join('')}</div>
-      ${p.lien ? `<a class="go" href="${p.lien}" target="_blank" rel="noopener">Voir le code sur GitHub</a>` : `<span style="color:var(--soft);font-size:15px">Code privé, en cours de développement</span>`}
-    </div>
-  </article>`).join('');
+const arts = {
+reunions:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#b63a5a"/></linearGradient></defs><rect width="320" height="180" fill="url(#a1)"/><g fill="#fff" opacity=".9">${Array.from({length:34},(_,i)=>{const h=6+Math.abs(Math.sin(i*1.7)*30+Math.cos(i*.6)*12);return `<rect x="${44+i*7}" y="${100-h/2}" width="4" height="${h}" rx="2"/>`}).join('')}</g><circle cx="276" cy="40" r="14" fill="#fff"/><circle cx="276" cy="40" r="6" fill="#e2453b"/></svg>`,
+bank:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0f2a3d"/><rect x="150" y="26" width="150" height="128" rx="6" fill="#0a1620"/><g font-family="Consolas,monospace" font-size="10" fill="#9fd8f0"><text x="160" y="50">=== Menu ===</text><text x="160" y="68" fill="#cfe">1. Opérations</text><text x="160" y="84" fill="#cfe">2. Bénéficiaires</text><text x="160" y="100" fill="#cfe">3. Historique</text><text x="160" y="126" fill="#ff8a5c">&gt; Transfert : OK</text></g><g transform="translate(40 50)"><rect width="80" height="56" rx="8" fill="#ffb23e"/><rect y="12" width="80" height="12" fill="#1b1b1b" opacity=".5"/><rect x="10" y="34" width="22" height="12" rx="2" fill="#fff6"/></g></svg>`,
+agro:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#d9a441"/><path d="M0 60 C80 70 220 50 320 62 V120 C220 112 90 128 0 118Z" fill="#8fb24f"/><path d="M0 118 C90 128 220 112 320 120 V180 H0Z" fill="#3f7a3a"/><circle cx="250" cy="32" r="16" fill="#fff1b0"/><g fill="#fffaf0" opacity=".9"><rect x="40" y="30" width="10" height="22"/><rect x="54" y="20" width="10" height="32"/><rect x="68" y="34" width="10" height="18"/><rect x="40" y="86" width="10" height="24"/><rect x="54" y="78" width="10" height="32"/><rect x="40" y="140" width="10" height="30"/><rect x="54" y="132" width="10" height="38"/><rect x="68" y="146" width="10" height="24"/></g></svg>`,
+vscode:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#1e1e1e"/><rect width="34" height="180" fill="#2b2b2b"/><g font-family="Consolas,monospace" font-size="11"><text x="50" y="58" fill="#9cdcfe">"inlineSuggest"<tspan fill="#d4d4d4">: </tspan><tspan fill="#569cd6">false</tspan></text><text x="50" y="80" fill="#9cdcfe">"quickSuggestions"<tspan fill="#d4d4d4">: </tspan><tspan fill="#ce9178">"off"</tspan></text><text x="50" y="112" fill="#6a9955">// tout à la main</text></g><rect x="50" y="124" width="7" height="14" fill="#ff6a3d"/></svg>`,
+v3:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#2d1f4e"/><g fill="none" stroke="#c9b5ff" stroke-width="2.5"><rect x="40" y="40" width="96" height="60" rx="6"/><rect x="184" y="40" width="96" height="60" rx="6"/><path d="M136 70 H184"/><rect x="112" y="122" width="96" height="40" rx="6"/><path d="M88 100 V142 H112 M232 100 V142 H208"/></g><g font-family="Manrope" font-weight="700" font-size="13" fill="#fff"><text x="54" y="75">Utilisateur</text><text x="210" y="75">Banque</text><text x="140" y="147">Compte</text></g></svg>`,
+v4:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#103a35"/><rect x="60" y="28" width="200" height="128" rx="8" fill="#e9f2ef"/><rect x="60" y="28" width="200" height="22" rx="8" fill="#1f6f62"/><rect x="60" y="42" width="200" height="8" fill="#1f6f62"/><text x="76" y="84" font-family="Manrope" font-weight="800" font-size="20" fill="#103a35">500,00 €</text><rect x="76" y="104" width="78" height="30" rx="4" fill="#ff6a3d"/><rect x="164" y="104" width="78" height="30" rx="4" fill="#1f6f62"/></svg>`
+};
+
+const projets = {
+  reunions:{t:"Mes Réunions", an:"2026", tag:"Nouveau", genres:["Python","faster-whisper","PySide6 (Qt)"],
+    d:"Logiciel Windows qui enregistre une réunion, en salle ou en visio, et la transcrit en français sur l'ordinateur, sans internet ni abonnement à une IA. Il est pensé pour des utilisateurs âgés : gros boutons, une action par écran, rien à régler.",
+    pts:["Micro et son de l'ordinateur (Zoom, Teams, WhatsApp) sur deux canaux","Écriture chaque seconde : la réunion est récupérée après une coupure de courant","10 moteurs de reconnaissance vocale comparés sur le même enregistrement avant de choisir","Mode « Rapide » (Whisper small) pour les Core i3, « Très précis » (Whisper turbo) pour les PC récents"],
+    statut:"En développement, code privé", lien:null},
+  bank:{t:"Faaki's Bank", an:"2026", tag:"V2", genres:["Python","JSON","pytest"],
+    d:"Application bancaire multi-utilisateurs en ligne de commande, en Python pur, réécrite entièrement à partir d'un mini-projet de classe préparatoire. Les transferts ne sont possibles que vers des bénéficiaires déjà validés, comme dans une vraie banque.",
+    pts:["Mots de passe hachés SHA-256 + sel aléatoire, jamais stockés en clair","Limite de 5 tentatives sur tout mot de passe","Historique horodaté des opérations avec les soldes avant et après","6 modules séparés : interface, métier, persistance ; premiers tests pytest"],
+    statut:"V2 publiée en mai 2026", lien:"https://github.com/Faaaaaaki/banque-python"},
+  agro:{t:"Agro-climat Bénin", an:"2026", tag:"Simulation", genres:["Python POO","Tkinter","Matplotlib"],
+    d:"Moteur de simulation des interactions entre climat, agriculture et élevage dans les trois zones agro-écologiques du Bénin. On règle un scénario (pluies en retard, baisse de la pluviométrie, chaleur) et on observe les effets en cascade.",
+    pts:["Nord, Centre, Sud : cultures et cheptels propres à chaque zone","Effets sur les rendements, la transhumance et la fertilité des sols","Graphiques intégrés à l'interface"],
+    statut:"Public sur GitHub", lien:"https://github.com/Faaaaaaki/agro-climat-benin"},
+  vscode:{t:"No-AI VS Code", an:"2026", tag:"Outil", genres:["VS Code","JSON"],
+    d:"Configuration qui coupe l'autocomplétion, les suggestions automatiques et l'assistance IA dans VS Code, pour s'entraîner à écrire chaque ligne soi-même.",
+    pts:[], statut:"Public sur GitHub", lien:"https://github.com/Faaaaaaki/no-ai-completion-vscode"},
+  v3:{t:"Faaki's Bank V3", an:"Bientôt", tag:"Prévu", genres:["Python","POO"],
+    d:"Refonte de l'application bancaire en programmation orientée objet, avec des classes Utilisateur et Banque, et une couverture de tests étendue.",
+    pts:["Rendre testables les fonctions qui lisent le clavier","Migration envisagée vers SQLite"], statut:"Prévu", lien:null},
+  v4:{t:"Faaki's Bank V4", an:"Bientôt", tag:"Prévu", genres:["Python","Tkinter"],
+    d:"Une interface graphique Tkinter pour l'application bancaire, sur la base de la V3.",
+    pts:[], statut:"Prévu", lien:null}
+};
+
+const tile = id => { const p = projets[id]; return `
+  <button class="tile" data-open="${id}" aria-label="${esc(p.t)} : plus d'infos">
+    <div class="art">${arts[id]}</div><div class="t">${esc(p.t)}</div>
+    <div class="more"><div><span class="new">${esc(p.tag)}</span><span>${esc(p.an)}</span></div><div>${p.genres.map(esc).join(' · ')}</div></div>
+  </button>`; };
+
+document.getElementById('r-projets').innerHTML = ['reunions','bank','agro','vscode'].map(tile).join('');
+document.getElementById('r-bientot').innerHTML = ['v3','v4'].map(tile).join('');
+
+const parcours = [
+  ["2026 →","ISEP, cycle ingénieur","1ʳᵉ année, en parallèle de projets personnels publiés sur GitHub."],
+  ["Nov. 2026","Mes Réunions","Transcription hors ligne, banc d'essai de 10 moteurs de reconnaissance vocale."],
+  ["Mai 2026","Faaki's Bank V1 puis V2","Authentification hachée, bénéficiaires, historique, 6 modules, tests."],
+  ["Avant","Classe préparatoire","Premier mini-projet bancaire, point de départ de la réécriture."]
+];
+document.getElementById('r-parcours').innerHTML = parcours.map(([d,t,p]) => `<div class="step"><small>${d}</small><b>${t}</b><p>${p}</p></div>`).join('');
 
 const skills = [
-  {t:"Langages", l:[["Python",85],["SQL",45],["HTML / CSS",50]]},
-  {t:"Ingénierie", l:[["Architecture modulaire",70],["Tests (pytest)",55],["Git / GitHub",65]]},
-  {t:"Domaines", l:[["Sécurité applicative",55],["Audio & reconnaissance vocale",65],["Interfaces Tkinter / Qt",60]]}
+  ["Python","Principal","linear-gradient(135deg,#3b6fb6,#1d3557)"],
+  ["Architecture modulaire","Projet bancaire","linear-gradient(135deg,#7b3fa0,#3a1d57)"],
+  ["Sécurité applicative","Hachage, sel","linear-gradient(135deg,#b63a5a,#5a1d2e)"],
+  ["Reconnaissance vocale","Whisper","linear-gradient(135deg,#e0773c,#8a3a14)"],
+  ["Interfaces Qt / Tkinter","Bureau","linear-gradient(135deg,#1f8a70,#0d3d32)"],
+  ["Tests & Git","pytest, GitHub","linear-gradient(135deg,#5a5a66,#26262c)"]
 ];
-document.getElementById('skills').innerHTML = skills.map(s => `<div><h3>${s.t}</h3>${s.l.map(([n,w]) => `<div class="lvl"><span>${n}</span><i style="--w:${w}%"></i></div>`).join('')}</div>`).join('');
+document.getElementById('r-skills').innerHTML = skills.map(([t,s,g]) => `<div class="skill" style="--g:${g}"><span>${s}</span><b>${t}</b></div>`).join('');
 
-const pages = [...document.querySelectorAll('section[data-page]')].map(s => s.dataset.page);
-function show(){
-  let id = location.hash.slice(1);
-  if (!pages.includes(id)) id = 'accueil';
-  document.querySelectorAll('section[data-page]').forEach(s => s.classList.toggle('on', s.dataset.page === id));
-  document.body.classList.toggle('home', id === 'accueil');
-  document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id));
-  document.title = id === 'accueil' ? 'Code by Faaki' : document.querySelector(`#nav a[href="#${id}"]`).textContent + ' | Faaki';
-  window.scrollTo(0, 0);
+/* Flèches des rangées */
+document.querySelectorAll('.rail').forEach(r => {
+  const tr = r.querySelector('.track');
+  const mk = (cls, sign, txt) => { const b = document.createElement('button'); b.className = 'arrow ' + cls; b.textContent = txt; b.setAttribute('aria-label', sign > 0 ? 'Suivant' : 'Précédent'); b.onclick = () => tr.scrollBy({left: sign * tr.clientWidth * .85, behavior:'smooth'}); r.append(b); };
+  mk('l', -1, '‹'); mk('r', 1, '›');
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tr.scrollBy({left:(e.key === 'ArrowRight' ? 1 : -1) * tr.clientWidth * .85, behavior:'smooth'}); } });
+});
+
+/* Fiche détaillée */
+const modal = document.getElementById('modal');
+function openP(id){
+  const p = projets[id]; if (!p) return;
+  document.getElementById('m-art').innerHTML = arts[id];
+  document.getElementById('m-title').textContent = p.t;
+  document.getElementById('m-main').innerHTML = `<div class="meta"><span class="new">${esc(p.tag)}</span><span>${esc(p.an)}</span></div><p>${esc(p.d)}</p>${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.lien ? `<a class="b1" href="${p.lien}" target="_blank" rel="noopener">Voir le code sur GitHub</a>` : ''}`;
+  document.getElementById('m-side').innerHTML = `<div><b>Technologies :</b> ${p.genres.map(esc).join(', ')}</div><div><b>Statut :</b> ${esc(p.statut)}</div>`;
+  modal.showModal();
 }
-addEventListener('hashchange', show);
-show();
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openP(b.dataset.open); });
+document.getElementById('m-x').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+/* Profils */
+const av = (c1, c2, face) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="44" r="22" fill="${c2}"/><path d="M14 100 C18 74 34 66 50 66 C66 66 82 74 86 100Z" fill="${c2}"/>${face}</svg>`;
+const profils = [
+  ["Recruteur", av('#3b6fb6','#9cc9ff','<rect x="36" y="38" width="12" height="8" rx="2" fill="none" stroke="#1d3557" stroke-width="2.5"/><rect x="52" y="38" width="12" height="8" rx="2" fill="none" stroke="#1d3557" stroke-width="2.5"/>')],
+  ["Développeur", av('#1f8a70','#8fe3c8','<text x="50" y="50" font-family="Consolas" font-weight="700" font-size="16" fill="#0d3d32" text-anchor="middle">&lt;/&gt;</text>')],
+  ["Enseignant", av('#b63a5a','#ffb3c4','<path d="M40 50 q10 8 20 0" stroke="#5a1d2e" stroke-width="3" fill="none" stroke-linecap="round"/>')],
+  ["Curieux", av('#e0a03c','#ffe0a0','<circle cx="42" cy="42" r="3" fill="#6b4a14"/><circle cx="58" cy="42" r="3" fill="#6b4a14"/>')]
+];
+const who = document.getElementById('who');
+document.getElementById('profiles').innerHTML = profils.map(([n,s], i) => `<button data-p="${i}">${s}<span>${n}</span></button>`).join('');
+function setP(i){
+  document.getElementById('me-name').textContent = profils[i][0];
+  document.getElementById('me-av').innerHTML = profils[i][1];
+  who.hidden = true;
+  try { sessionStorage.setItem('profil', i); } catch (e) {}
+}
+document.getElementById('profiles').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setP(+b.dataset.p); });
+document.getElementById('me').onclick = () => { who.hidden = false; };
+let saved = null; try { saved = sessionStorage.getItem('profil'); } catch (e) {}
+if (saved !== null && profils[saved]) setP(+saved);
+
+/* Barre du haut opaque au défilement */
+const hdr = document.getElementById("top");
+addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), {passive:true});
 }
 </script>
 </body>
