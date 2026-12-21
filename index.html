@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faaki — Software Engineer</title>
-<meta name="claude:search" content="Portfolio de Software Engineer présenté comme un guide de chaînes : on choisit un profil de visiteur, un projet à la une en grand, puis des rangées de projets, parcours et compétences qui défilent, et une fiche détaillée par projet. Direction éditoriale sombre et chaude, un seul accent vermillon, grain.">
+<meta name="claude:search" content="Portfolio de Software Engineer en forme de guide de chaînes : on choisit un profil de visiteur, un projet à la une montré par une vraie capture d'écran dans un cadre navigateur, puis des rangées de projets, parcours et compétences, et une fiche par projet. Direction éditoriale sombre et chaude, un seul accent vermillon, vraies captures d'écran et vrai code en vignettes.">
 <meta name="description" content="Faaki BIAO — Software Engineer, étudiant ingénieur à l'ISEP. Projets : The Fan HQ, plateforme web soir de match (JavaScript, Supabase, temps réel) ; application bancaire en Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,27 +12,25 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#10110d;--panel:#191a12;--panel2:#20211704;--line:#2d2f22;
-  --ink:#ece7d6;--soft:#99957f;--acc:#ff5533;--pitch:#2f7d43;
+  --bg:#10110d;--panel:#191a12;--line:#2d2f22;
+  --ink:#ece7d6;--soft:#99957f;--acc:#ff5533;
   --disp:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
-/* grain */
-body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 a{color:inherit}
-svg{display:block;max-width:100%}
+img{display:block;max-width:100%}
 h1,h2,h3{margin:0;color:#fff;font-family:var(--disp)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pad{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
-
-/* chips & tags */
 .chip{display:inline-block;border:1px solid var(--line);border-radius:2px;padding:2px 8px;font-size:12.5px;color:var(--soft);white-space:nowrap}
-.tag{display:inline-block;font-weight:600;font-size:12.5px;letter-spacing:.01em;color:var(--acc)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12.5px;color:var(--acc)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
 
 /* Choix du profil */
 #who{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
@@ -51,70 +49,78 @@ header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-fi
 .logo{font-family:var(--disp);font-weight:800;font-size:25px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
 .logo b{color:var(--acc)}
 nav{display:flex;gap:4px 22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-nav a{text-decoration:none;font-size:14.5px;white-space:nowrap;color:var(--soft);padding:10px 0;border-bottom:1px solid transparent}
+nav a{text-decoration:none;font-size:14.5px;white-space:nowrap;color:var(--soft);padding:10px 0}
 nav a:hover{color:var(--ink)}
 .me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--soft);white-space:nowrap}
 .me svg{width:32px;height:32px;border:1px solid var(--line)}
 @media(max-width:900px){nav a:nth-child(3),nav a:nth-child(4){display:none}.me span{display:none}}
 @media(max-width:480px){nav a:first-child{display:none}}
 
-/* Affiche */
-.bill{position:relative;min-height:max(560px,min(94vh,54vw + 120px));padding-top:104px;padding-bottom:120px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.bill>svg{position:absolute;inset:0;width:100%;height:100%}
-.bill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 58%,transparent) 44%,transparent 76%),linear-gradient(0deg,var(--bg) 0,transparent 22%)}
-.bill .info{position:relative;z-index:1;max-width:640px;margin-top:30px}
+/* Affiche : projet à la une */
+.bill{border-bottom:1px solid var(--line);padding-top:94px;padding-bottom:40px}
+.bill-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;min-height:min(74vh,560px)}
+.info{max-width:560px}
 .kicker{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--soft);margin-bottom:14px}
 .kicker i{width:22px;height:3px;background:var(--acc);display:block}
-.bill h1{font-weight:800;font-size:clamp(50px,8.4vw,112px);line-height:.9;letter-spacing:-.03em}
+.bill h1{font-weight:800;font-size:clamp(46px,6.6vw,92px);line-height:.9;letter-spacing:-.03em}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 14px}
-.bill p{font-size:clamp(16px,1.4vw,18.5px);line-height:1.5;max-width:40ch;margin:0 0 26px;color:#d7d2c2}
+.bill p{font-size:clamp(16px,1.4vw,18px);line-height:1.55;max-width:46ch;margin:0 0 26px;color:#d7d2c2}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .b1,.b2{display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:2px;padding:11px 22px;min-height:46px;font-weight:600;font-size:15.5px;text-decoration:none;font-family:var(--body)}
 .b1{background:var(--acc);color:#140b07}.b1:hover{background:#ff6a4a}
 .b2{background:transparent;color:var(--ink);border-color:var(--line)}.b2:hover{border-color:var(--ink)}
 .b1 svg,.b2 svg{width:19px;height:19px}
+/* cadre navigateur */
+.frame{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#1a1b13;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateZ(0)}
+.frame .fbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#20211a;border-bottom:1px solid var(--line)}
+.frame .fbar i{width:10px;height:10px;border-radius:50%;background:#3a3c2e;display:block}
+.frame .url{margin-left:8px;font-size:12px;color:var(--soft);font-family:var(--body)}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(max-width:820px){.bill-in{grid-template-columns:1fr;gap:26px;min-height:0}.shot{order:2}}
 
 /* Rangées */
-main{position:relative;z-index:2;padding-top:30px;padding-bottom:30px}
+main{position:relative;z-index:2;padding-top:34px;padding-bottom:30px}
 .row{margin-bottom:clamp(30px,3.6vw,52px)}
 .row h2{font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
 .rail{position:relative}
 .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,18px);padding-bottom:8px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track>*{scroll-snap-align:start;flex:0 0 clamp(250px,24vw,336px)}
-
+.track>*{scroll-snap-align:start;flex:0 0 clamp(252px,25vw,344px)}
 .arrow{position:absolute;top:0;bottom:8px;width:max(5vw,18px);z-index:3;border:0;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);font-size:26px;opacity:0;transition:opacity .2s}
 .rail:hover .arrow,.arrow:focus-visible{opacity:1}
 .arrow.l{left:0}.arrow.r{right:0}
 @media(hover:none){.arrow{display:none}}
 
-.tile{position:relative;display:block;background:var(--panel);border:1px solid var(--line);padding:0;border-radius:3px;overflow:hidden;text-align:left;color:var(--ink);transition:border-color .18s}
-.tile .art{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+.tile{position:relative;display:block;background:var(--panel);border:1px solid var(--line);padding:0;border-radius:4px;overflow:hidden;text-align:left;color:var(--ink);transition:border-color .18s}
+.tile .art{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#14160f}
+.tile .art img{width:100%;height:100%;object-fit:cover}
 .tile .art svg{width:100%;height:100%}
+.tile .rank{position:absolute;top:0;left:0;z-index:2;background:var(--acc);color:#140b07;font-family:var(--disp);font-weight:800;font-size:13px;padding:3px 9px;border-bottom-right-radius:4px}
 .tile .body{padding:13px 14px 15px}
 .tile .t{font-family:var(--disp);font-weight:700;font-size:19px;color:#fff;margin-bottom:9px;line-height:1.05}
 .tile .r1{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:var(--soft)}
 .tile .r2{display:flex;flex-wrap:wrap;gap:6px}
 .tile:hover,.tile:focus-visible{border-color:var(--acc)}
 
-.step{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:3px;padding:16px 18px 18px;height:100%}
+.step{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:16px 18px 18px;height:100%}
 .step small{color:var(--acc);font-weight:600;font-size:13px}
 .step b{display:block;font-family:var(--disp);color:#fff;font-size:18px;margin:5px 0 7px;line-height:1.1}
 .step p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
 
-.skill{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;height:128px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;height:124px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 .skill::before{content:"";position:absolute;top:14px;left:16px;width:20px;height:3px;background:var(--acc)}
 .skill b{font-family:var(--disp);font-size:19px;color:#fff;font-weight:700;line-height:1.1}
 .skill span{color:var(--soft);font-size:13px;margin-top:5px}
 
 /* Fiche détaillée */
-dialog{width:min(840px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
+dialog{width:min(840px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
 dialog::backdrop{background:rgba(8,8,6,.78)}
-.mhead{position:relative;border-bottom:1px solid var(--line)}
+.mhead{position:relative;border-bottom:1px solid var(--line);background:#14160f}
 .mhead .art{aspect-ratio:16/7;overflow:hidden}
+.mhead .art img{width:100%;height:100%;object-fit:cover;object-position:top}
 .mhead .art svg{width:100%;height:100%}
-.mhead::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel) 0,transparent 60%);pointer-events:none}
-.mhead h2{position:absolute;left:clamp(18px,4vw,42px);bottom:20px;z-index:1;font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.02em}
+.mhead h2{position:absolute;left:clamp(18px,4vw,42px);bottom:18px;z-index:1;font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.mhead::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel) 0,transparent 58%);pointer-events:none}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:19px}
 .x:hover{border-color:var(--acc)}
 .mbody{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px 34px;padding:22px clamp(18px,4vw,42px) 34px}
@@ -159,39 +165,22 @@ footer .open{color:var(--ink);font-size:15px;margin:0 0 8px}
 
 <!-- Affiche : projet à la une -->
 <section class="bill pad" id="accueil">
-  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="1600" height="900" fill="#14160f"/>
-    <!-- faisceaux des projecteurs, à plat -->
-    <g fill="#ff5533" opacity=".05"><polygon points="1120,170 760,900 1480,900"/><polygon points="1470,215 1180,900 1600,900 1600,560"/></g>
-    <!-- tribune -->
-    <rect x="0" y="470" width="1600" height="112" fill="#1b1d14"/>
-    <g fill="#2a2d1f">${''}</g>
-    <!-- public (points à plat) -->
-    <g fill="#33362440"><circle cx="90" cy="520" r="5"/><circle cx="150" cy="505" r="5"/><circle cx="210" cy="525" r="5"/><circle cx="270" cy="508" r="5"/><circle cx="330" cy="522" r="5"/><circle cx="390" cy="506" r="5"/><circle cx="450" cy="524" r="5"/><circle cx="510" cy="510" r="5"/></g>
-    <!-- projecteurs à plat -->
-    <g stroke="#3a3d2c" stroke-width="9" stroke-linecap="square"><path d="M1120 170V478"/><path d="M1470 215V478"/></g>
-    <g fill="#232618"><rect x="1068" y="140" width="104" height="38" rx="2" transform="rotate(-6 1120 159)"/><rect x="1426" y="188" width="88" height="32" rx="2" transform="rotate(-6 1470 204)"/></g>
-    <g fill="#ffcf4a"><circle cx="1086" cy="152" r="4.5"/><circle cx="1105" cy="150" r="4.5"/><circle cx="1124" cy="148" r="4.5"/><circle cx="1143" cy="146" r="4.5"/><circle cx="1162" cy="144" r="4.5"/><circle cx="1444" cy="202" r="3.6"/><circle cx="1463" cy="200" r="3.6"/><circle cx="1482" cy="198" r="3.6"/><circle cx="1501" cy="196" r="3.6"/></g>
-    <!-- pelouse, trapèze plat -->
-    <path d="M-160 900 L520 582 L1480 582 L2060 900Z" fill="#2f7d43"/>
-    <path d="M-160 900 L520 582 L760 582 L220 900Z" fill="#2b7540"/>
-    <path d="M700 582 L940 582 L1180 900 L720 900Z" fill="#2b7540"/>
-    <g stroke="#e7f1e8" stroke-width="3" fill="none" opacity=".5">
-      <line x1="372" y1="662" x2="1604" y2="662"/>
-      <ellipse cx="1000" cy="662" rx="120" ry="30"/>
-      <path d="M470 604 L1530 604"/>
-      <path d="M812 840 Q1000 782 1188 840"/>
-    </g>
-    <circle cx="1000" cy="662" r="6" fill="#e7f1e8" opacity=".5"/>
-  </svg>
-  <div class="info">
-    <div class="kicker"><i></i> Projet à la une</div>
-    <h1>The Fan HQ</h1>
-    <div class="meta"><span class="tag">● En ligne</span><span class="chip">2025–26</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div>
-    <p>La plateforme d'un bar qui diffuse les matchs : les supporters parient et commandent depuis leur siège, le staff suit tout en temps réel, l'admin pilote la soirée. Conçue et développée en solo, déployée en ligne.</p>
-    <div class="btns">
-      <button class="b1" data-open="fanhq"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Voir le projet</button>
-      <button class="b2" data-open="fanhq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Plus d'infos</button>
+  <div class="bill-in">
+    <div class="info">
+      <div class="kicker"><i></i> Projet à la une</div>
+      <h1>The Fan HQ</h1>
+      <div class="meta"><span class="tag">En ligne</span><span class="chip">2025–26</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div>
+      <p>La plateforme d'un bar qui diffuse les matchs : les supporters parient et commandent depuis leur siège, le staff suit tout en temps réel, l'admin pilote la soirée. Conçue et développée en solo, déployée en ligne.</p>
+      <div class="btns">
+        <a class="b1" href="https://the-fan-hq.vercel.app/demo.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Voir la démo</a>
+        <button class="b2" data-open="fanhq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Plus d'infos</button>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <div class="fbar"><i></i><i></i><i></i><span class="url">the-fan-hq.vercel.app</span></div>
+        <img src="assets/fanhq_demo.jpg" alt="The Fan HQ — écran de match avec le mode recruteur guidé" loading="eager">
+      </div>
     </div>
   </div>
 </section>
@@ -210,7 +199,7 @@ footer .open{color:var(--ink);font-size:15px;margin:0 0 8px}
       <a href="https://www.linkedin.com/in/faaki-biao" target="_blank" rel="noopener">LinkedIn — Faaki Biao</a>
     </div>
     <p class="open">Ouvert aux stages en développement et génie logiciel, 4 mois minimum.</p>
-    <p style="margin:0">Faaki BIAO — Étudiant ingénieur à l'ISEP. Illustrations dessinées pour ce site.</p>
+    <p style="margin:0">Faaki BIAO — Étudiant ingénieur à l'ISEP.</p>
   </footer>
 </main>
 
@@ -223,38 +212,42 @@ footer .open{color:var(--ink);font-size:15px;margin:0 0 8px}
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const arts = {
-fanhq:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#13261d"/><rect y="120" width="320" height="60" fill="#235c3c"/><rect y="120" width="320" height="60" fill="#1f5236" opacity="0"/><g opacity=".35" stroke="#eafff2" stroke-width="2" fill="none"><line x1="160" y1="120" x2="160" y2="180"/><circle cx="160" cy="150" r="20"/></g><rect x="84" y="30" width="152" height="54" fill="#0c1a13"/><rect x="84" y="30" width="152" height="4" fill="#ff5533"/><text x="160" y="70" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="30" fill="#fff" text-anchor="middle">1<tspan fill="#ff5533"> </tspan>2</text><g font-family="'IBM Plex Sans',sans-serif" font-weight="600" font-size="11" fill="#9fe0c0"><text x="30" y="60">FRA</text><text x="266" y="60">BRÉ</text></g><g transform="translate(206 20)"><circle cx="0" cy="0" r="5" fill="#ff5533"/><text x="11" y="4" font-family="'IBM Plex Sans',sans-serif" font-weight="600" font-size="11" fill="#ffb3a3">LIVE</text></g></svg>`,
-bank:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#121611"/><rect x="146" y="24" width="150" height="132" fill="#0b0f0a"/><rect x="146" y="24" width="150" height="4" fill="#ff5533"/><g font-family="'IBM Plex Mono',Consolas,monospace" font-size="10" fill="#8fb39b"><text x="156" y="48">&gt; menu</text><text x="156" y="68" fill="#cfe3d6">1 Opérations</text><text x="156" y="84" fill="#cfe3d6">2 Bénéficiaires</text><text x="156" y="100" fill="#cfe3d6">3 Historique</text><text x="156" y="126" fill="#ff7a5c">transfert : ok</text></g><g transform="translate(36 54)"><rect width="78" height="52" rx="3" fill="#e4b23c"/><rect y="12" width="78" height="11" fill="#121611" opacity=".55"/><rect x="10" y="32" width="22" height="11" rx="1" fill="#1211110d"/><rect x="10" y="32" width="22" height="11" rx="1" fill="#fff" opacity=".4"/></g></svg>`,
-vscode:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#15140f"/><rect width="30" height="180" fill="#1e1d16"/><g font-family="'IBM Plex Mono',Consolas,monospace" font-size="11"><text x="48" y="58" fill="#9fb3c4">inlineSuggest<tspan fill="#8f8a78">: </tspan><tspan fill="#ff7a5c">false</tspan></text><text x="48" y="80" fill="#9fb3c4">quickSuggest<tspan fill="#8f8a78">: </tspan><tspan fill="#c9b36a">"off"</tspan></text><text x="48" y="112" fill="#6f7a5e">// tout à la main</text></g><rect x="48" y="124" width="7" height="14" fill="#ff5533"/></svg>`,
-v3:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#171612"/><g fill="none" stroke="#6f6a58" stroke-width="2.5"><rect x="40" y="42" width="92" height="56"/><rect x="188" y="42" width="92" height="56"/><path d="M132 70 H188"/><rect x="114" y="120" width="92" height="38"/><path d="M86 98 V140 H114 M234 98 V140 H206"/></g><g font-family="'IBM Plex Sans',sans-serif" font-weight="600" font-size="12" fill="#cfc9b6"><text x="52" y="75">Utilisateur</text><text x="212" y="75">Banque</text><text x="138" y="144">Compte</text></g></svg>`,
-v4:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#171612"/><rect x="62" y="30" width="196" height="122" fill="#ece7d6"/><rect x="62" y="30" width="196" height="22" fill="#20211a"/><rect x="62" y="48" width="196" height="3" fill="#ff5533"/><text x="78" y="88" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="22" fill="#20211a">500,00 €</text><rect x="78" y="106" width="76" height="28" fill="#ff5533"/><rect x="164" y="106" width="76" height="28" fill="none" stroke="#20211a" stroke-width="2"/></svg>`
+/* posters à plat pour les projets non encore développés */
+const posters = {
+v3:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#171612"/><g fill="none" stroke="#3b3a2c" stroke-width="2" stroke-dasharray="5 5"><rect x="22" y="22" width="276" height="136"/></g><text x="28" y="96" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="64" fill="#2f2e22">V3</text><text x="30" y="130" font-family="'IBM Plex Sans',sans-serif" font-weight="600" font-size="14" fill="#99957f">Refonte POO — à venir</text></svg>`,
+v4:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#171612"/><g fill="none" stroke="#3b3a2c" stroke-width="2" stroke-dasharray="5 5"><rect x="22" y="22" width="276" height="136"/></g><text x="28" y="96" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="64" fill="#2f2e22">V4</text><text x="30" y="130" font-family="'IBM Plex Sans',sans-serif" font-weight="600" font-size="14" fill="#99957f">Interface Tkinter — à venir</text></svg>`
 };
 
 const projets = {
-  fanhq:{t:"The Fan HQ", an:"2025–26", tag:"En ligne", genres:["JavaScript","Supabase","Vercel"],
+  fanhq:{t:"The Fan HQ", an:"2025–26", tag:"En ligne", genres:["JavaScript","Supabase","Vercel"], rank:"À la une",
+    img:"assets/fanhq_tile.jpg", mimg:"assets/fanhq_demo.jpg",
     d:"Plateforme web pour un bar qui diffuse les matchs : les supporters parient et commandent depuis leur téléphone, le staff suit les commandes et l'admin pilote la soirée. Le brief était libre — « un site pour un bar pendant la Coupe du monde » — et j'ai conçu les trois espaces (client, serveur, admin) puis développé le site de bout en bout.",
     pts:["Trois rôles : client (paris, commandes, chat live), serveur (cuisine en temps réel), admin (scores, menu, utilisateurs)","Paris sur les matchs, gain crédité automatiquement à la fin","Sécurité des données par Row-Level Security (RLS) côté Supabase","Mises à jour en temps réel : scores, commandes et chat","Mode recruteur guidé : on visite les 3 rôles sans créer de compte"],
     statut:"En ligne, déployé sur Vercel. Soutenu à l'oral (code privé).",
     demo:"https://the-fan-hq.vercel.app/demo.html", lien:null},
   bank:{t:"Faaki's Bank", an:"2026", tag:"V2", genres:["Python","JSON","pytest"],
+    img:"assets/bank.png",
     d:"Application bancaire multi-utilisateurs en ligne de commande, en Python pur, réécrite entièrement à partir d'un mini-projet de classe préparatoire. Les transferts ne sont possibles que vers des bénéficiaires déjà validés, comme dans une vraie banque.",
     pts:["Mots de passe hachés SHA-256 + sel aléatoire, jamais stockés en clair","Limite de 5 tentatives sur tout mot de passe","Historique horodaté des opérations avec les soldes avant et après","6 modules séparés : interface, métier, persistance ; premiers tests pytest"],
     statut:"V2 publiée en mai 2026.", lien:"https://github.com/Faaaaaaki/banque-python"},
   vscode:{t:"No-AI VS Code", an:"2026", tag:"Outil", genres:["VS Code","JSON"],
+    img:"assets/vscode.png",
     d:"Configuration qui coupe l'autocomplétion, les suggestions automatiques et l'assistance IA dans VS Code, pour s'entraîner à écrire chaque ligne soi-même.",
     pts:[], statut:"Public sur GitHub.", lien:"https://github.com/Faaaaaaki/no-ai-completion-vscode"},
-  v3:{t:"Faaki's Bank V3", an:"À venir", tag:"Prévu", genres:["Python","POO"],
+  v3:{t:"Faaki's Bank V3", an:"À venir", tag:"Prévu", genres:["Python","POO"], poster:posters.v3,
     d:"Refonte de l'application bancaire en programmation orientée objet, avec des classes Utilisateur et Banque, et une couverture de tests étendue.",
     pts:["Rendre testables les fonctions qui lisent le clavier","Migration envisagée vers SQLite"], statut:"Prévu.", lien:null},
-  v4:{t:"Faaki's Bank V4", an:"À venir", tag:"Prévu", genres:["Python","Tkinter"],
+  v4:{t:"Faaki's Bank V4", an:"À venir", tag:"Prévu", genres:["Python","Tkinter"], poster:posters.v4,
     d:"Une interface graphique Tkinter pour l'application bancaire, sur la base de la V3.",
     pts:[], statut:"Prévu.", lien:null}
 };
 
+const artFor = p => p.img ? `<img src="${p.img}" alt="${esc(p.t)}" loading="lazy">` : (p.poster || '');
+const modalArtFor = p => (p.mimg || p.img) ? `<img src="${p.mimg || p.img}" alt="${esc(p.t)}">` : (p.poster || '');
+
 const tile = id => { const p = projets[id]; return `
   <button class="tile" data-open="${id}" aria-label="${esc(p.t)} : plus d'infos">
-    <div class="art">${arts[id]}</div>
+    <div class="art">${p.rank ? `<span class="rank">${esc(p.rank)}</span>` : ''}${artFor(p)}</div>
     <div class="body">
       <div class="t">${esc(p.t)}</div>
       <div class="r1"><span class="tag">${esc(p.tag)}</span><span>${esc(p.an)}</span></div>
@@ -295,7 +288,7 @@ document.querySelectorAll('.rail').forEach(r => {
 const modal = document.getElementById('modal');
 function openP(id){
   const p = projets[id]; if (!p) return;
-  document.getElementById('m-art').innerHTML = arts[id];
+  document.getElementById('m-art').innerHTML = modalArtFor(p);
   document.getElementById('m-title').textContent = p.t;
   document.getElementById('m-main').innerHTML = `<div class="meta"><span class="tag">${esc(p.tag)}</span><span class="chip">${esc(p.an)}</span></div><p>${esc(p.d)}</p>${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.demo ? `<a class="b1" href="${p.demo}" target="_blank" rel="noopener">Voir la démo en ligne</a>` : ''}${p.lien ? `<a class="${p.demo ? 'b2' : 'b1'}" href="${p.lien}" target="_blank" rel="noopener"${p.demo ? ' style="margin-left:10px"' : ''}>Voir le code sur GitHub</a>` : ''}`;
   document.getElementById('m-side').innerHTML = `<div><b>Technologies</b><br>${p.genres.map(esc).join(', ')}</div><div><b>Statut</b><br>${esc(p.statut)}</div>`;
@@ -309,7 +302,7 @@ modal.addEventListener('click', e => { if (e.target === modal) modal.close(); })
 const av = (c1, c2, face) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="44" r="21" fill="${c2}"/><path d="M15 100 C19 75 34 67 50 67 C66 67 81 75 85 100Z" fill="${c2}"/>${face}</svg>`;
 const profils = [
   ["Recruteur", av('#20211a','#ece7d6','<rect x="36" y="39" width="12" height="8" fill="none" stroke="#20211a" stroke-width="2.5"/><rect x="52" y="39" width="12" height="8" fill="none" stroke="#20211a" stroke-width="2.5"/><path d="M48 43 h4" stroke="#20211a" stroke-width="2.5"/>')],
-  ["Développeur", av('#2f7d43','#0c1a13','<text x="50" y="50" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="15" fill="#2f7d43" text-anchor="middle">&lt;/&gt;</text>')],
+  ["Développeur", av('#2f7d43','#0c1a13','<text x="50" y="50" font-family="monospace" font-weight="700" font-size="15" fill="#2f7d43" text-anchor="middle">&lt;/&gt;</text>')],
   ["Enseignant", av('#ff5533','#1a0f0b','<path d="M40 50 q10 7 20 0" stroke="#ff5533" stroke-width="3" fill="none" stroke-linecap="round"/>')],
   ["Curieux", av('#c9a24a','#20170a','<circle cx="42" cy="43" r="3" fill="#c9a24a"/><circle cx="58" cy="43" r="3" fill="#c9a24a"/>')]
 ];
