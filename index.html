@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faaki — Software Engineer</title>
 <meta name="claude:search" content="Portfolio de Software Engineer présenté comme une plateforme de streaming : fond sombre, grande affiche du projet à la une, rangées de cartes qui défilent horizontalement. On choisit un profil de visiteur, on parcourt projets, parcours et compétences, et on ouvre une fiche détaillée pour chaque projet.">
-<meta name="description" content="Faaki BIAO — Software Engineer, étudiant ingénieur à l'ISEP. Projets Python : transcription de réunions hors ligne, application bancaire, simulation agro-climatique.">
+<meta name="description" content="Faaki BIAO — Software Engineer, étudiant ingénieur à l'ISEP. Projets : The Fan HQ, plateforme web soir de match (JavaScript, Supabase, temps réel) ; application bancaire en Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -141,42 +141,40 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <section class="bill pad" id="accueil">
   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2747"/><stop offset=".5" stop-color="#6b4a7a"/><stop offset=".8" stop-color="#e48a5c"/><stop offset="1" stop-color="#f6c27a"/></linearGradient>
-      <radialGradient id="sun" cx=".7" cy=".78" r=".35"><stop offset="0" stop-color="#ffe1a0"/><stop offset=".25" stop-color="#ffb26b" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f6ff"/><stop offset="1" stop-color="#7cc7ea"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset=".55" stop-color="#122034"/><stop offset="1" stop-color="#14301f"/></linearGradient>
+      <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8143"/><stop offset="1" stop-color="#14532a"/></linearGradient>
+      <radialGradient id="flood" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="1600" height="900" fill="url(#dusk)"/>
-    <rect width="1600" height="900" fill="url(#sun)"/>
-    <circle cx="1120" cy="690" r="70" fill="#ffd796"/>
-    <g fill="#fff" opacity=".85"><circle cx="300" cy="90" r="1.6"/><circle cx="520" cy="160" r="1.2"/><circle cx="760" cy="70" r="1.8"/><circle cx="980" cy="130" r="1.2"/><circle cx="1240" cy="60" r="1.5"/><circle cx="1450" cy="150" r="1.2"/><circle cx="140" cy="210" r="1.1"/></g>
-    <path d="M0 720 C260 680 520 700 800 680 S1300 650 1600 690 V900 H0Z" fill="#4b3a52"/>
-    <path d="M0 780 C300 740 600 770 900 750 S1400 730 1600 760 V900 H0Z" fill="#2e2537"/>
-    <path d="M0 840 C400 805 800 830 1200 812 S1500 815 1600 820 V900 H0Z" fill="#1b1720"/>
-    <!-- baobab en ombre chinoise -->
-    <g transform="translate(1300 520)" fill="#18141c">
-      <path d="M10 300 C18 220 6 160 -6 120 L92 120 C80 160 68 220 76 300Z"/>
-      <path d="M-2 128 C-40 90 -80 80 -120 50 M14 122 C0 70 -10 40 -30 0 M48 120 C52 70 60 30 80 -10 M84 126 C120 90 160 80 200 56" stroke="#18141c" stroke-width="14" stroke-linecap="round" fill="none"/>
-      <ellipse cx="-118" cy="40" rx="70" ry="30"/><ellipse cx="-30" cy="-8" rx="66" ry="32"/><ellipse cx="80" cy="-20" rx="78" ry="34"/><ellipse cx="196" cy="44" rx="70" ry="30"/>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".55"><circle cx="300" cy="90" r="1.6"/><circle cx="520" cy="160" r="1.2"/><circle cx="760" cy="70" r="1.8"/><circle cx="980" cy="130" r="1.2"/><circle cx="1240" cy="60" r="1.5"/><circle cx="1450" cy="150" r="1.2"/><circle cx="140" cy="210" r="1.1"/></g>
+    <!-- halos des projecteurs -->
+    <ellipse cx="1120" cy="150" rx="340" ry="210" fill="url(#flood)"/>
+    <ellipse cx="1470" cy="200" rx="260" ry="180" fill="url(#flood)"/>
+    <!-- tribunes en silhouette -->
+    <path d="M0 500 L500 500 L560 560 L0 560Z" fill="#0d1526"/>
+    <path d="M560 560 L1140 560 L1600 500 L1600 560Z" fill="#0d1526"/>
+    <!-- projecteurs -->
+    <g stroke="#2a3550" stroke-width="9" stroke-linecap="round"><path d="M1120 150 V560"/><path d="M1470 200 V560"/></g>
+    <g fill="#141d30"><rect x="1070" y="118" width="100" height="40" rx="6" transform="rotate(-6 1120 138)"/><rect x="1428" y="172" width="84" height="34" rx="6" transform="rotate(-6 1470 189)"/></g>
+    <g fill="#fff6d8"><circle cx="1086" cy="132" r="4"/><circle cx="1104" cy="130" r="4"/><circle cx="1122" cy="128" r="4"/><circle cx="1140" cy="126" r="4"/><circle cx="1158" cy="124" r="4"/><circle cx="1444" cy="186" r="3.4"/><circle cx="1462" cy="184" r="3.4"/><circle cx="1480" cy="182" r="3.4"/><circle cx="1498" cy="180" r="3.4"/></g>
+    <!-- pelouse en perspective -->
+    <path d="M-150 900 L520 560 L1480 560 L2050 900Z" fill="url(#pitch)"/>
+    <g stroke="#dfeee4" stroke-width="3" fill="none" opacity=".65">
+      <line x1="363" y1="640" x2="1614" y2="640"/>
+      <ellipse cx="1000" cy="640" rx="118" ry="30"/>
+      <path d="M470 582 L1532 582"/>
+      <path d="M815 820 Q1000 762 1185 820"/>
     </g>
-    <!-- développeur et écran lumineux -->
-    <g transform="translate(760 742)">
-      <ellipse cx="80" cy="64" rx="160" ry="26" fill="#7cc7ea" opacity=".12"/>
-      <path d="M-14 58 C-10 20 14 4 34 4 C60 4 78 24 80 58Z" fill="#18141c"/>
-      <circle cx="32" cy="-20" r="22" fill="#18141c"/>
-      <rect x="58" y="12" width="70" height="46" rx="3" fill="#2a2a33"/>
-      <rect x="62" y="16" width="62" height="38" rx="2" fill="url(#glow)"/>
-      <path d="M70 26 h22 M70 33 h38 M70 40 h16" stroke="#1c2747" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M50 58 L142 58 L138 64 L50 64Z" fill="#2a2a33"/>
-    </g>
+    <circle cx="1000" cy="640" r="6" fill="#dfeee4" opacity=".65"/>
   </svg>
   <div class="info">
     <div class="kicker"><b>F</b> Projet à la une</div>
-    <h1>Mes Réunions</h1>
-    <div class="meta"><span class="new">Nouveau</span><span>2026</span><span class="box">Python</span><span>Hors ligne</span><span>Windows</span></div>
-    <p>Enregistrer une réunion, en salle ou en visio, et la retrouver transcrite en français. Tout se passe sur l'ordinateur, sans internet ni abonnement. Conçu pour la fonction publique béninoise et des utilisateurs âgés.</p>
+    <h1>The Fan HQ</h1>
+    <div class="meta"><span class="new">En ligne</span><span>2025–26</span><span class="box">Web</span><span>JavaScript</span><span>Supabase</span></div>
+    <p>La plateforme d'un bar qui diffuse les matchs : les supporters parient et commandent depuis leur siège, le staff suit tout en temps réel, l'admin pilote la soirée. Conçue et développée en solo, déployée en ligne.</p>
     <div class="btns">
-      <button class="b1" data-open="reunions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Voir le projet</button>
-      <button class="b2" data-open="reunions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Plus d'infos</button>
+      <button class="b1" data-open="fanhq"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Voir le projet</button>
+      <button class="b2" data-open="fanhq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>Plus d'infos</button>
     </div>
   </div>
 </section>
@@ -190,8 +188,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <footer class="pad" id="contact">
     <div class="links">
       <a href="https://github.com/Faaaaaaki" target="_blank" rel="noopener">GitHub : Faaaaaaki</a>
+      <a href="https://the-fan-hq.vercel.app/demo.html" target="_blank" rel="noopener">The Fan HQ (démo)</a>
       <a href="https://github.com/Faaaaaaki/banque-python" target="_blank" rel="noopener">Faaki's Bank</a>
-      <a href="https://github.com/Faaaaaaki/agro-climat-benin" target="_blank" rel="noopener">Agro-climat Bénin</a>
       <a href="https://github.com/Faaaaaaki/no-ai-completion-vscode" target="_blank" rel="noopener">No-AI VS Code</a>
     </div>
     <p style="color:#bbb;font-size:15px;margin:0 0 8px">Ouvert aux stages en développement et génie logiciel (4 mois minimum).</p>
@@ -209,27 +207,23 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const arts = {
-reunions:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#b63a5a"/></linearGradient></defs><rect width="320" height="180" fill="url(#a1)"/><g fill="#fff" opacity=".9">${Array.from({length:34},(_,i)=>{const h=6+Math.abs(Math.sin(i*1.7)*30+Math.cos(i*.6)*12);return `<rect x="${44+i*7}" y="${100-h/2}" width="4" height="${h}" rx="2"/>`}).join('')}</g><circle cx="276" cy="40" r="14" fill="#fff"/><circle cx="276" cy="40" r="6" fill="#e2453b"/></svg>`,
+fanhq:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15352a"/><stop offset="1" stop-color="#0b2233"/></linearGradient></defs><rect width="320" height="180" fill="url(#fh)"/><rect y="118" width="320" height="62" fill="#1f6f4a" opacity=".45"/><g opacity=".3" stroke="#eafff2" stroke-width="2" fill="none"><line x1="160" y1="118" x2="160" y2="180"/><circle cx="160" cy="150" r="20"/></g><rect x="84" y="30" width="152" height="54" rx="9" fill="#0a151d"/><text x="160" y="70" font-family="Manrope,sans-serif" font-weight="800" font-size="30" fill="#fff" text-anchor="middle">1<tspan fill="#ff6a3d">–</tspan>2</text><g font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="#9fe0c0"><text x="30" y="60">FRA</text><text x="266" y="60">BRÉ</text></g><g transform="translate(206 22)"><circle cx="0" cy="0" r="6" fill="#e2453b"/><text x="12" y="4" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="#ff8f8f">LIVE</text></g></svg>`,
 bank:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0f2a3d"/><rect x="150" y="26" width="150" height="128" rx="6" fill="#0a1620"/><g font-family="Consolas,monospace" font-size="10" fill="#9fd8f0"><text x="160" y="50">=== Menu ===</text><text x="160" y="68" fill="#cfe">1. Opérations</text><text x="160" y="84" fill="#cfe">2. Bénéficiaires</text><text x="160" y="100" fill="#cfe">3. Historique</text><text x="160" y="126" fill="#ff8a5c">&gt; Transfert : OK</text></g><g transform="translate(40 50)"><rect width="80" height="56" rx="8" fill="#ffb23e"/><rect y="12" width="80" height="12" fill="#1b1b1b" opacity=".5"/><rect x="10" y="34" width="22" height="12" rx="2" fill="#fff6"/></g></svg>`,
-agro:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#d9a441"/><path d="M0 60 C80 70 220 50 320 62 V120 C220 112 90 128 0 118Z" fill="#8fb24f"/><path d="M0 118 C90 128 220 112 320 120 V180 H0Z" fill="#3f7a3a"/><circle cx="250" cy="32" r="16" fill="#fff1b0"/><g fill="#fffaf0" opacity=".9"><rect x="40" y="30" width="10" height="22"/><rect x="54" y="20" width="10" height="32"/><rect x="68" y="34" width="10" height="18"/><rect x="40" y="86" width="10" height="24"/><rect x="54" y="78" width="10" height="32"/><rect x="40" y="140" width="10" height="30"/><rect x="54" y="132" width="10" height="38"/><rect x="68" y="146" width="10" height="24"/></g></svg>`,
 vscode:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#1e1e1e"/><rect width="34" height="180" fill="#2b2b2b"/><g font-family="Consolas,monospace" font-size="11"><text x="50" y="58" fill="#9cdcfe">"inlineSuggest"<tspan fill="#d4d4d4">: </tspan><tspan fill="#569cd6">false</tspan></text><text x="50" y="80" fill="#9cdcfe">"quickSuggestions"<tspan fill="#d4d4d4">: </tspan><tspan fill="#ce9178">"off"</tspan></text><text x="50" y="112" fill="#6a9955">// tout à la main</text></g><rect x="50" y="124" width="7" height="14" fill="#ff6a3d"/></svg>`,
 v3:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#2d1f4e"/><g fill="none" stroke="#c9b5ff" stroke-width="2.5"><rect x="40" y="40" width="96" height="60" rx="6"/><rect x="184" y="40" width="96" height="60" rx="6"/><path d="M136 70 H184"/><rect x="112" y="122" width="96" height="40" rx="6"/><path d="M88 100 V142 H112 M232 100 V142 H208"/></g><g font-family="Manrope" font-weight="700" font-size="13" fill="#fff"><text x="54" y="75">Utilisateur</text><text x="210" y="75">Banque</text><text x="140" y="147">Compte</text></g></svg>`,
 v4:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#103a35"/><rect x="60" y="28" width="200" height="128" rx="8" fill="#e9f2ef"/><rect x="60" y="28" width="200" height="22" rx="8" fill="#1f6f62"/><rect x="60" y="42" width="200" height="8" fill="#1f6f62"/><text x="76" y="84" font-family="Manrope" font-weight="800" font-size="20" fill="#103a35">500,00 €</text><rect x="76" y="104" width="78" height="30" rx="4" fill="#ff6a3d"/><rect x="164" y="104" width="78" height="30" rx="4" fill="#1f6f62"/></svg>`
 };
 
 const projets = {
-  reunions:{t:"Mes Réunions", an:"2026", tag:"Nouveau", genres:["Python","faster-whisper","PySide6 (Qt)"],
-    d:"Logiciel Windows qui enregistre une réunion, en salle ou en visio, et la transcrit en français sur l'ordinateur, sans internet ni abonnement à une IA. Il est pensé pour des utilisateurs âgés : gros boutons, une action par écran, rien à régler.",
-    pts:["Micro et son de l'ordinateur (Zoom, Teams, WhatsApp) sur deux canaux","Écriture chaque seconde : la réunion est récupérée après une coupure de courant","10 moteurs de reconnaissance vocale comparés sur le même enregistrement avant de choisir","Mode « Rapide » (Whisper small) pour les Core i3, « Très précis » (Whisper turbo) pour les PC récents"],
-    statut:"En développement, code privé", lien:null},
+  fanhq:{t:"The Fan HQ", an:"2025–26", tag:"Web", genres:["JavaScript","Supabase","Vercel"],
+    d:"Plateforme web pour un bar qui diffuse les matchs : les supporters parient et commandent depuis leur téléphone, le staff suit les commandes et l'admin pilote la soirée. Le brief était libre — « un site pour un bar pendant la Coupe du monde » — et j'ai conçu les trois espaces (client, serveur, admin) puis développé le site de bout en bout.",
+    pts:["Trois rôles : client (paris, commandes, chat live), serveur (cuisine en temps réel), admin (scores, menu, utilisateurs)","Paris sur les matchs, gain crédité automatiquement à la fin","Sécurité des données par Row-Level Security (RLS) côté Supabase","Mises à jour en temps réel : scores, commandes et chat","Mode recruteur guidé : on visite les 3 rôles sans créer de compte"],
+    statut:"En ligne, déployé sur Vercel · soutenu à l'oral (code privé)",
+    demo:"https://the-fan-hq.vercel.app/demo.html", lien:null},
   bank:{t:"Faaki's Bank", an:"2026", tag:"V2", genres:["Python","JSON","pytest"],
     d:"Application bancaire multi-utilisateurs en ligne de commande, en Python pur, réécrite entièrement à partir d'un mini-projet de classe préparatoire. Les transferts ne sont possibles que vers des bénéficiaires déjà validés, comme dans une vraie banque.",
     pts:["Mots de passe hachés SHA-256 + sel aléatoire, jamais stockés en clair","Limite de 5 tentatives sur tout mot de passe","Historique horodaté des opérations avec les soldes avant et après","6 modules séparés : interface, métier, persistance ; premiers tests pytest"],
     statut:"V2 publiée en mai 2026", lien:"https://github.com/Faaaaaaki/banque-python"},
-  agro:{t:"Agro-climat Bénin", an:"2026", tag:"Simulation", genres:["Python POO","Tkinter","Matplotlib"],
-    d:"Moteur de simulation des interactions entre climat, agriculture et élevage dans les trois zones agro-écologiques du Bénin. On règle un scénario (pluies en retard, baisse de la pluviométrie, chaleur) et on observe les effets en cascade.",
-    pts:["Nord, Centre, Sud : cultures et cheptels propres à chaque zone","Effets sur les rendements, la transhumance et la fertilité des sols","Graphiques intégrés à l'interface"],
-    statut:"Public sur GitHub", lien:"https://github.com/Faaaaaaki/agro-climat-benin"},
   vscode:{t:"No-AI VS Code", an:"2026", tag:"Outil", genres:["VS Code","JSON"],
     d:"Configuration qui coupe l'autocomplétion, les suggestions automatiques et l'assistance IA dans VS Code, pour s'entraîner à écrire chaque ligne soi-même.",
     pts:[], statut:"Public sur GitHub", lien:"https://github.com/Faaaaaaki/no-ai-completion-vscode"},
@@ -247,12 +241,12 @@ const tile = id => { const p = projets[id]; return `
     <div class="more"><div><span class="new">${esc(p.tag)}</span><span>${esc(p.an)}</span></div><div>${p.genres.map(esc).join(' · ')}</div></div>
   </button>`; };
 
-document.getElementById('r-projets').innerHTML = ['reunions','bank','agro','vscode'].map(tile).join('');
+document.getElementById('r-projets').innerHTML = ['fanhq','bank','vscode'].map(tile).join('');
 document.getElementById('r-bientot').innerHTML = ['v3','v4'].map(tile).join('');
 
 const parcours = [
   ["2026 →","ISEP, cycle ingénieur","1ʳᵉ année, en parallèle de projets personnels publiés sur GitHub."],
-  ["Nov. 2026","Mes Réunions","Transcription hors ligne, banc d'essai de 10 moteurs de reconnaissance vocale."],
+  ["2025–26","The Fan HQ","Plateforme web soir de match : 3 rôles, paris, commandes et chat en temps réel. Conçue et développée en solo, déployée sur Vercel."],
   ["Mai 2026","Faaki's Bank V1 puis V2","Authentification hachée, bénéficiaires, historique, 6 modules, tests."],
   ["Avant","Classe préparatoire","Premier mini-projet bancaire, point de départ de la réécriture."]
 ];
@@ -261,9 +255,9 @@ document.getElementById('r-parcours').innerHTML = parcours.map(([d,t,p]) => `<di
 const skills = [
   ["Python","Principal","linear-gradient(135deg,#3b6fb6,#1d3557)"],
   ["Architecture modulaire","Projet bancaire","linear-gradient(135deg,#7b3fa0,#3a1d57)"],
-  ["Sécurité applicative","Hachage, sel","linear-gradient(135deg,#b63a5a,#5a1d2e)"],
-  ["Reconnaissance vocale","Whisper","linear-gradient(135deg,#e0773c,#8a3a14)"],
-  ["Interfaces Qt / Tkinter","Bureau","linear-gradient(135deg,#1f8a70,#0d3d32)"],
+  ["Sécurité applicative","Hachage, sel, RLS","linear-gradient(135deg,#b63a5a,#5a1d2e)"],
+  ["Web full-stack","JavaScript · Supabase","linear-gradient(135deg,#e0773c,#8a3a14)"],
+  ["Temps réel & déploiement","Supabase · Vercel","linear-gradient(135deg,#1f8a70,#0d3d32)"],
   ["Tests & Git","pytest, GitHub","linear-gradient(135deg,#5a5a66,#26262c)"]
 ];
 document.getElementById('r-skills').innerHTML = skills.map(([t,s,g]) => `<div class="skill" style="--g:${g}"><span>${s}</span><b>${t}</b></div>`).join('');
@@ -282,7 +276,7 @@ function openP(id){
   const p = projets[id]; if (!p) return;
   document.getElementById('m-art').innerHTML = arts[id];
   document.getElementById('m-title').textContent = p.t;
-  document.getElementById('m-main').innerHTML = `<div class="meta"><span class="new">${esc(p.tag)}</span><span>${esc(p.an)}</span></div><p>${esc(p.d)}</p>${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.lien ? `<a class="b1" href="${p.lien}" target="_blank" rel="noopener">Voir le code sur GitHub</a>` : ''}`;
+  document.getElementById('m-main').innerHTML = `<div class="meta"><span class="new">${esc(p.tag)}</span><span>${esc(p.an)}</span></div><p>${esc(p.d)}</p>${p.pts.length ? `<ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.demo ? `<a class="b1" href="${p.demo}" target="_blank" rel="noopener">Voir la démo en ligne</a>` : ''}${p.lien ? `<a class="${p.demo ? 'b2' : 'b1'}" href="${p.lien}" target="_blank" rel="noopener"${p.demo ? ' style="margin-left:10px"' : ''}>Voir le code sur GitHub</a>` : ''}`;
   document.getElementById('m-side').innerHTML = `<div><b>Technologies :</b> ${p.genres.map(esc).join(', ')}</div><div><b>Statut :</b> ${esc(p.statut)}</div>`;
   modal.showModal();
 }
