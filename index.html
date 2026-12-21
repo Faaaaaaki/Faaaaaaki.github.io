@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faaki — Software Engineer</title>
-<meta name="claude:search" content="Portfolio de Software Engineer en forme de guide de chaînes : on choisit un profil de visiteur, un projet à la une montré par une vraie capture d'écran dans un cadre navigateur, puis des rangées de projets, parcours et compétences, et une fiche par projet. Direction éditoriale sombre et chaude, un seul accent vermillon, vraies captures d'écran et vrai code en vignettes.">
+<meta name="claude:search" content="Portfolio de Faaki BIAO, software engineer et étudiant ingénieur à l'ISEP. Accueil qui présente la personne puis un projet à la une montré par une vraie capture d'écran dans un cadre navigateur, des rangées de projets, un parcours et des compétences, et une fiche par projet. Direction éditoriale sombre et chaude, un seul accent vermillon, vraies captures d'écran et vrai code en vignettes.">
 <meta name="description" content="Faaki BIAO — Software Engineer, étudiant ingénieur à l'ISEP. Projets : The Fan HQ, plateforme web soir de match (JavaScript, Supabase, temps réel) ; application bancaire en Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,16 +32,11 @@ button{font:inherit;cursor:pointer}
 .tag{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12.5px;color:var(--acc)}
 .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
 
-/* Choix du profil */
-#who{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
-#who[hidden]{display:none}
-#who .lead{color:var(--soft);font-size:14px;margin-bottom:10px}
-#who h1{font-weight:700;font-size:clamp(32px,5.4vw,58px);letter-spacing:-.02em;margin-bottom:38px}
-.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,30px)}
-.profiles button{background:none;border:0;color:var(--soft);display:grid;justify-items:center;gap:12px;font-size:clamp(14px,1.5vw,17px);font-weight:500}
-.profiles svg{width:clamp(92px,11vw,138px);height:auto;border:1px solid var(--line);transition:border-color .15s,transform .15s}
-.profiles button:hover,.profiles button:focus-visible{color:var(--ink)}
-.profiles button:hover svg,.profiles button:focus-visible svg{border-color:var(--acc);transform:translateY(-3px)}
+.who{color:var(--soft);font-size:15.5px;line-height:1.55;max-width:48ch;margin:0 0 26px}
+.who b{color:var(--ink);font-weight:600}
+.avail{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:2px;padding:7px 12px;white-space:nowrap}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.avail:hover{border-color:var(--acc)}
 
 /* Barre du haut */
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:64px;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
@@ -51,10 +46,8 @@ header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-fi
 nav{display:flex;gap:4px 22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 nav a{text-decoration:none;font-size:14.5px;white-space:nowrap;color:var(--soft);padding:10px 0}
 nav a:hover{color:var(--ink)}
-.me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--soft);white-space:nowrap}
-.me svg{width:32px;height:32px;border:1px solid var(--line)}
-@media(max-width:900px){nav a:nth-child(3),nav a:nth-child(4){display:none}.me span{display:none}}
-@media(max-width:480px){nav a:first-child{display:none}}
+@media(max-width:760px){nav a:nth-child(2),nav a:nth-child(3){display:none}}
+@media(max-width:480px){.avail{display:none}}
 
 /* Affiche : projet à la une */
 .bill{border-bottom:1px solid var(--line);padding-top:94px;padding-bottom:40px}
@@ -142,31 +135,22 @@ footer .open{color:var(--ink);font-size:15px;margin:0 0 8px}
 </head>
 <body>
 
-<!-- Choix du profil -->
-<div id="who" role="dialog" aria-modal="true" aria-labelledby="who-t">
-  <div>
-    <p class="lead">Portfolio de Faaki BIAO</p>
-    <h1 id="who-t">Qui regarde&nbsp;?</h1>
-    <div class="profiles" id="profiles"></div>
-  </div>
-</div>
-
 <header class="pad" id="top">
   <a class="logo" href="#accueil" aria-label="Accueil">faaki<b>.</b></a>
   <nav>
-    <a href="#accueil">Accueil</a>
     <a href="#projets">Projets</a>
     <a href="#parcours">Parcours</a>
     <a href="#competences">Compétences</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button class="me" id="me" aria-label="Changer de profil"><span id="me-name"></span><span id="me-av" style="display:block"></span></button>
+  <a class="avail" href="#contact">Ouvert aux stages</a>
 </header>
 
-<!-- Affiche : projet à la une -->
+<!-- Accueil : qui + projet à la une -->
 <section class="bill pad" id="accueil">
   <div class="bill-in">
     <div class="info">
+      <p class="who"><b>Faaki BIAO</b> — étudiant ingénieur à l'ISEP. Je construis des logiciels que je comprends de bout en bout, du hachage fait main à l'appli temps réel.</p>
       <div class="kicker"><i></i> Projet à la une</div>
       <h1>The Fan HQ</h1>
       <div class="meta"><span class="tag">En ligne</span><span class="chip">2025–26</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div>
@@ -297,27 +281,6 @@ function openP(id){
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openP(b.dataset.open); });
 document.getElementById('m-x').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-
-/* Profils */
-const av = (c1, c2, face) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="44" r="21" fill="${c2}"/><path d="M15 100 C19 75 34 67 50 67 C66 67 81 75 85 100Z" fill="${c2}"/>${face}</svg>`;
-const profils = [
-  ["Recruteur", av('#20211a','#ece7d6','<rect x="36" y="39" width="12" height="8" fill="none" stroke="#20211a" stroke-width="2.5"/><rect x="52" y="39" width="12" height="8" fill="none" stroke="#20211a" stroke-width="2.5"/><path d="M48 43 h4" stroke="#20211a" stroke-width="2.5"/>')],
-  ["Développeur", av('#2f7d43','#0c1a13','<text x="50" y="50" font-family="monospace" font-weight="700" font-size="15" fill="#2f7d43" text-anchor="middle">&lt;/&gt;</text>')],
-  ["Enseignant", av('#ff5533','#1a0f0b','<path d="M40 50 q10 7 20 0" stroke="#ff5533" stroke-width="3" fill="none" stroke-linecap="round"/>')],
-  ["Curieux", av('#c9a24a','#20170a','<circle cx="42" cy="43" r="3" fill="#c9a24a"/><circle cx="58" cy="43" r="3" fill="#c9a24a"/>')]
-];
-const who = document.getElementById('who');
-document.getElementById('profiles').innerHTML = profils.map(([n,s], i) => `<button data-p="${i}">${s}<span>${n}</span></button>`).join('');
-function setP(i){
-  document.getElementById('me-name').textContent = profils[i][0];
-  document.getElementById('me-av').innerHTML = profils[i][1];
-  who.hidden = true;
-  try { sessionStorage.setItem('profil', i); } catch (e) {}
-}
-document.getElementById('profiles').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setP(+b.dataset.p); });
-document.getElementById('me').onclick = () => { who.hidden = false; };
-let saved = null; try { saved = sessionStorage.getItem('profil'); } catch (e) {}
-if (saved !== null && profils[saved]) setP(+saved);
 
 /* Barre du haut opaque au défilement */
 const hdr = document.getElementById("top");
